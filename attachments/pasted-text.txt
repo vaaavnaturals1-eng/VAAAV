@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VAAAV NATURALS — 100% Organic & Natural Digital Showroom</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+body {
+font-family: 'Plus Jakarta Sans', 'Noto Sans Telugu', sans-serif;
+background-color: #f7f3eb;
+color: #163020;
+}
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.pill-grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+gap: 0.45rem;
+}
+input[type="number"].qty-input::-webkit-inner-spin-button,
+input[type="number"].qty-input::-webkit-outer-spin-button {
+-webkit-appearance: none;
+margin: 0;
+}
+input[type="number"].qty-input {
+-moz-appearance: textfield;
+}
+.woo-card {
+background: #ffffff;
+border: 1px solid #e6dfd3;
+transition: all 0.2s ease;
+}
+.woo-card:hover {
+transform: translateY(-2px);
+box-shadow: 0 12px 22px -8px rgba(20, 83, 45, 0.16);
+border-color: #15803d;
+}
+</style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-emerald-950">
+
+
+<!-- ==================== STICKY HEADER + ALWAYS-VISIBLE SLAB DISCOUNT BAR ==================== -->
+<div class="sticky top-0 z-40 shadow-md">
+<header class="bg-[#14532d] text-white">
+<div class="max-w-[1680px] mx-auto px-3 sm:px-5 py-2 flex items-center justify-between gap-3">
+<a href="#" class="shrink-0 flex items-center gap-2">
+<span class="text-xl sm:text-2xl xl:text-3xl font-extrabold tracking-tight text-[#e5a93c]">
+VAAAV NATURALS
+</span>
+</a>
+
+
+<div class="hidden md:flex flex-1 max-w-xl mx-3">
+<div class="relative w-full flex items-center bg-white rounded-full overflow-hidden shadow-xs">
+<input type="text" id="search" onkeyup="onSearchInput()" placeholder="Search organic groceries (ఉత్పత్తి పేరు లేదా బ్రాండ్ వెతకండి)..."
+class="w-full pl-5 pr-10 py-1.5 text-xs sm:text-sm text-slate-800 focus:outline-none">
+<button type="button" onclick="filterProducts()" class="px-4 py-1.5 bg-[#f3efe6] text-[#14532d] hover:bg-amber-100 transition">
+<i class="fa-solid fa-magnifying-glass"></i>
+</button>
+</div>
+</div>
+
+
+<div class="flex items-center gap-2 text-xs font-bold">
+<button type="button" onclick="toggleOffersModal()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-amber-300 transition cursor-pointer">
+<i class="fa-solid fa-tags"></i><span>Offers</span>
+</button>
+
+
+<button type="button" onclick="openWelcomePopup()" title="Store Notice & Delivery Rules"
+class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-emerald-100 transition cursor-pointer">
+<i class="fa-solid fa-circle-info"></i><span class="hidden sm:inline">Notice</span>
+</button>
+
+
+<button type="button" onclick="scrollToBasket()"
+class="relative inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#2e7d32] hover:bg-[#1b5e20] border border-emerald-400/30 text-white font-extrabold shadow-sm transition cursor-pointer">
+<i class="fa-solid fa-cart-shopping"></i>
+<span>Cart</span>
+<span id="header-cart-count" class="bg-[#e5a93c] text-[#14532d] text-xs font-extrabold px-1.5 py-0.2 rounded-full leading-none">0</span>
+</button>
+</div>
+</div>
+
+
+<div class="bg-[#f5f0e6] text-[#163020] border-b border-[#e5dec9] px-3 sm:px-5 py-1">
+<div class="max-w-[1680px] mx-auto flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+<nav class="hidden lg:flex items-center gap-5">
+<a href="#" class="text-[#14532d] font-extrabold">Home</a>
+<a href="#family-planner-section" onclick="openFamilyPlannerPanel()" class="hover:text-[#c78520] transition">Monthly Planner</a>
+<a href="#nityavasaralu-pills-section" class="hover:text-[#c78520] transition">నిత్యావసరాలు</a>
+<a href="#nityavasaralu-calc-section" onclick="openNityaCalcPanel()" class="hover:text-[#c78520] transition">Calculator</a>
+<a href="#sarukulu-headings-section" class="hover:text-[#c78520] transition">సరుకుల విభాగాలు</a>
+<a href="#brands-filter-section" class="hover:text-[#c78520] transition">Brands</a>
+</nav>
+<div class="text-[11px] font-semibold text-[#6b4c1e] flex flex-wrap items-center gap-2">
+<span><i class="fa-solid fa-location-dot text-[#14532d] mr-1"></i>Kamareddy & Hyderabad (Musheerabad Hub)</span>
+<span>•</span>
+<span>Pre-Paid Orders • Porter Dispatch Daily @ 6:00 PM</span>
+</div>
+</div>
+<div class="md:hidden mt-1">
+<input type="text" id="mobile-search" onkeyup="document.getElementById('search').value=this.value; onSearchInput()" placeholder="Search organic groceries (ఉత్పత్తి వెతకండి)..."
+class="w-full px-4 py-1 rounded-full bg-white border border-[#d6ccb8] text-xs focus:outline-none">
+</div>
+</div>
+</header>
+
+
+<!-- ALWAYS-VISIBLE STICKY SLAB DISCOUNT BAR -->
+<div id="sticky-discount-bar" class="bg-gradient-to-r from-[#fffbeb] via-[#fef3c7] to-[#fde68a] border-b border-[#d97706]/30 px-3 sm:px-5 py-1.5">
+<div class="max-w-[1680px] mx-auto">
+<div class="flex flex-wrap items-center justify-between gap-1.5 text-[11px] sm:text-xs font-extrabold">
+<span id="discount-banner-text" class="text-[#14532d]">
+<i class="fa-solid fa-percent text-[#c88622] mr-1"></i>₹5,000 పైన ఆర్డర్ చేస్తే 2% నుండి 10% వరకు అదనపు స్లాబ్ డిస్కౌంట్ పొందండి!
+</span>
+<div class="flex items-center gap-2">
+<span id="discount-saved-pill" class="hidden px-2 py-0.5 rounded-full bg-emerald-700 text-white text-[10px]">Saved ₹0</span>
+<span id="active-slab-badge" class="px-2.5 py-0.5 rounded-full bg-[#14532d] text-[#e5a93c] text-[10px] sm:text-[11px] font-extrabold">Active Discount: 0%</span>
+</div>
+</div>
+<div class="w-full bg-[#e2d9c8] h-1.5 rounded-full mt-1 overflow-hidden">
+<div id="discount-progress-bar" class="bg-gradient-to-r from-[#14532d] to-[#c88622] h-full transition-all duration-300" style="width:0%"></div>
+</div>
+</div>
+</div>
+</div>
+
+
+<!-- ==================== MAIN WORKSPACE: LEFT STORE AREA (8 Cols) + RIGHT STICKY BASKET (4 Cols) ==================== -->
+<div class="max-w-[1680px] mx-auto px-2.5 sm:px-5 py-4 grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+
+
+<!-- ==================== LEFT & CENTER STORE AREA (8 Cols on Desktop/Tablet, 9 on XL) ==================== -->
+<div class="md:col-span-8 xl:col-span-9 space-y-4 min-w-0">
+
+
+<!-- 1. HERO HEADER BANNER -->
+<section class="rounded-3xl bg-gradient-to-r from-[#f7f3eb] via-[#f3ede0] to-[#ebe2cf] border border-[#e2d9c8] p-4 sm:p-6 shadow-xs">
+<div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+<div class="space-y-1.5 max-w-2xl">
+<div class="text-xs font-extrabold text-[#b87a1e] tracking-wide">
+100% Organic & Natural • భాగ్యనగర్, హైదరాబాద్ & కామారెడ్డి
+</div>
+<h1 class="text-xl sm:text-2xl xl:text-3xl font-extrabold text-[#14452b] leading-tight">
+Nourish Your Family with Nature's Best — <span class="text-[#c88622]">VAAAV NATURALS</span>
+</h1>
+<p class="text-xs sm:text-sm text-[#3b4d42] font-medium leading-relaxed">
+Pure grains, cold-pressed oils, and traditional desi cow ghee delivered to your doorstep.
+</p>
+</div>
+<div class="flex flex-wrap items-center gap-2 shrink-0">
+<a href="#product-section" class="px-5 py-2 rounded-full bg-[#c88622] hover:bg-[#b07319] text-white font-extrabold text-xs shadow-xs transition">
+Shop All Products
+</a>
+<a href="#family-planner-section" onclick="openFamilyPlannerPanel()" class="px-5 py-2 rounded-full bg-white hover:bg-emerald-50 text-[#14532d] border-2 border-[#14532d] font-extrabold text-xs transition">
+Explore Monthly Plans
+</a>
+</div>
+</div>
+</section>
+
+
+<!-- 2. FAMILY MONTHLY GROCERY PLANNER (Accordion WITH DROPDOWN FOR EVERY ITEM BOX) -->
+<section id="family-planner-section" class="bg-white rounded-3xl border border-[#14532d]/25 shadow-sm overflow-hidden">
+<div class="bg-[#14532d] text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center text-[#e5a93c] shrink-0">
+<i class="fa-solid fa-people-roof text-base"></i>
+</div>
+<div class="min-w-0">
+<h2 class="text-sm sm:text-base font-extrabold leading-tight">కుటుంబ సభ్యుల సంఖ్య & వయస్సుల ఆధారంగా నెలవారీ నిత్యావసరాల అంచనా</h2>
+<p class="text-[11px] text-emerald-200">మగవాళ్లు, ఆడవాళ్లు (వయస్సుల వారీగా) నమోదు చేసి, ప్రతి బాక్స్‌లో డ్రాప్-డౌన్ ద్వారా మీకు నచ్చిన బ్రాండ్/సైజ్ ఎంచుకోండి</p>
+</div>
+</div>
+
+
+<div class="flex items-center gap-2 shrink-0">
+<span id="family-summary-head" class="text-[11px] bg-white/15 text-amber-300 px-2.5 py-1 rounded-full font-extrabold">2 సభ్యులు</span>
+<button type="button" onclick="resetFamilyPlanner()" class="px-3 py-1.5 rounded-full bg-[#e5a93c] hover:bg-amber-400 text-[#14532d] text-xs font-extrabold transition cursor-pointer">
+<i class="fa-solid fa-rotate-right mr-1"></i>Reset
+</button>
+<button type="button" id="toggle-family-btn" onclick="toggleFamilyPlanner()" class="px-3.5 py-1.5 rounded-full bg-[#2e7d32] hover:bg-[#1b5e20] border border-emerald-400/40 text-white text-xs font-extrabold flex items-center gap-1.5 transition cursor-pointer">
+<i id="family-chevron" class="fa-solid fa-chevron-down transition-transform duration-200"></i>
+<span id="family-toggle-label">Open Planner</span>
+</button>
+</div>
+</div>
+
+
+<div id="family-planner-body" class="hidden p-4 space-y-3 bg-[#fcfaf5] border-t border-[#e2d9c8]">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-3 text-xs">
+<div class="bg-white p-3 rounded-2xl border border-[#e2d9c8]">
+<div class="flex justify-between items-center mb-2">
+<span class="font-extrabold text-[#14532d] text-xs"><i class="fa-solid fa-person text-[#c88622] mr-1"></i>మగవాళ్ళు (Male Age Groups)</span>
+<span id="total-males-badge" class="text-[11px] font-extrabold text-[#14532d] bg-emerald-50 px-2.5 py-0.5 rounded-full">మొత్తం: 1</span>
+</div>
+<div class="grid grid-cols-4 gap-1.5 text-center">
+<div class="bg-[#f7f3eb] p-1.5 rounded-xl border border-[#e5dec9]"><span class="block text-[10px] font-bold">1–5 సం.</span><input type="number" id="m-child" min="0" value="0" oninput="calculateFamilyEssentials()" class="w-full mt-0.5 text-center font-extrabold border border-[#cbbba0] rounded-lg py-1 bg-white"></div>
+<div class="bg-[#f7f3eb] p-1.5 rounded-xl border border-[#e5dec9]"><span class="block text-[10px] font-bold">6–17 సం.</span><input type="number" id="m-teen" min="0" value="0" oninput="calculateFamilyEssentials()" class="w-full mt-0.5 text-center font-extrabold border border-[#cbbba0] rounded-lg py-1 bg-white"></div>
+<div class="bg-[#f7f3eb] p-1.5 rounded-xl border border-[#e5dec9]"><span class="block text-[10px] font-bold">18–55 సం.</span><input type="number" id="m-adult" min="0" value="1" oninput="calculateFamilyEssentials()" class="w-full mt-0.5 text-center font-extrabold border border-[#cbbba0] rounded-lg py-1 bg-white"></div>
+<div class="bg-[#f7f3eb] p-1.5 rounded-xl border border-[#e5dec9]"><span class="block text-[10px] font-bold">56+ సం.</span><input type="number" id="m-senior" min="0" value="0" oninput="calculateFamilyEssentials()" class="w-full mt-0.5 text-center font-extrabold border border-[#cbbba0] rounded-lg py-1 bg-white"></div>
+</div>
+</div>
+
+
+<div class="bg-white p-3 rounded-2xl border border-[#e2d9c8]">
+<div class="flex justify-between items-center mb-2">
+<span class="font-extrabold text-[#14532d] text-xs"><i class="fa-solid fa-person-dress text-[#c88622] mr-1"></i>ఆడవాళ్లు (Female Age Groups)</span>
+<span id="total-females-badge" class="text-[11px] font-extrabold text-[#8c580c] bg-amber-50 px-2.5 py-0.5 rounded-full">మొత్తం: 1</span>
+</div>
+<div class="grid grid-cols-4 gap-1.5 text-center">
+<div class="bg-[#f7f3eb] p-1.5 rounded-xl border border-[#e5dec9]"><span class="block text-[10px] font-bold">1–5 సం.</span><input type="number" id="f-child" min="0" value="0" oninput="calculateFamilyEssentials()" class="w-full mt-0.5 text-center font-extrabold border border-[#cbbba0] rounded-lg py-1 bg-white"></div>
+<div class="bg-[#f7f3eb] p-1.5 rounded-xl border border-[#e5dec9]"><span class="block text-[10px] font-bold">6–17 సం.</span><input type="number" id="f-teen" min="0" value="0" oninput="calculateFamilyEssentials()" class="w-full mt-0.5 text-center font-extrabold border border-[#cbbba0] rounded-lg py-1 bg-white"></div>
+<div class="bg-[#f7f3eb] p-1.5 rounded-xl border border-[#e5dec9]"><span class="block text-[10px] font-bold">18–55 సం.</span><input type="number" id="f-adult" min="0" value="1" oninput="calculateFamilyEssentials()" class="w-full mt-0.5 text-center font-extrabold border border-[#cbbba0] rounded-lg py-1 bg-white"></div>
+<div class="bg-[#f7f3eb] p-1.5 rounded-xl border border-[#e5dec9]"><span class="block text-[10px] font-bold">56+ సం.</span><input type="number" id="f-senior" min="0" value="0" oninput="calculateFamilyEssentials()" class="w-full mt-0.5 text-center font-extrabold border border-[#cbbba0] rounded-lg py-1 bg-white"></div>
+</div>
+</div>
+</div>
+
+
+<div class="bg-[#f3ece0] border border-[#d6c7ae] rounded-2xl p-2.5 flex flex-wrap items-center gap-2">
+<span class="text-xs font-extrabold text-[#14532d]">మరిన్ని సరుకులు జతచేయండి:</span>
+<select id="manual-family-item-select" class="flex-1 min-w-[200px] px-2.5 py-1.5 text-xs font-bold bg-white border border-[#cbbba0] rounded-xl"></select>
+<input type="number" id="manual-family-item-qty" min="1" value="1" placeholder="Qty" class="w-20 px-2 py-1.5 text-xs font-extrabold text-center bg-white border border-[#cbbba0] rounded-xl">
+<button type="button" onclick="addManualItemToFamilyList()" class="px-4 py-1.5 rounded-xl bg-[#c88622] hover:bg-[#b07319] text-white text-xs font-extrabold cursor-pointer">+ Add</button>
+</div>
+
+
+<div id="family-essentials-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2.5 max-h-96 overflow-y-auto pr-1"></div>
+
+
+<button type="button" onclick="applyFamilyEssentialsToCart()" class="w-full py-2.5 rounded-2xl bg-[#14532d] hover:bg-[#0f3d21] text-white text-xs font-extrabold shadow-sm transition cursor-pointer">
+Create Monthly Plan & Add All Selected Items to Basket (మంత్లీ ప్లానర్ క్రియేట్ చేయండి)
+</button>
+</div>
+</section>
+
+
+<!-- 3. NITYAVASARALU PILL LIST ABOVE CALCULATOR -->
+<section id="nityavasaralu-pills-section" class="bg-white rounded-3xl p-3.5 sm:p-4 border border-[#e2d9c8] shadow-2xs space-y-2.5">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<h3 class="text-sm sm:text-base font-extrabold text-[#14532d] flex items-center gap-2">
+<span class="w-1.5 h-4 rounded-full bg-[#c88622]"></span>
+<span>నిత్యావసరాలు (Nityavasaralu Quick List)</span>
+</h3>
+<button type="button" id="clear-search-btn" onclick="resetAllFilters()" class="hidden px-3 py-1 rounded-full bg-rose-50 text-rose-600 text-xs font-extrabold cursor-pointer">
+<i class="fa-solid fa-xmark mr-1"></i>Reset All Filters
+</button>
+</div>
+<div id="nityavasaralu-pills" class="pill-grid"></div>
+</section>
+
+
+<!-- 4. NITYAVASARALU MONTHLY ESSENTIALS CALCULATOR -->
+<section id="nityavasaralu-calc-section" class="bg-white rounded-3xl border border-[#c88622]/40 shadow-sm overflow-hidden">
+<div class="bg-[#e5a93c] text-[#14532d] px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-9 h-9 rounded-xl bg-[#14532d] text-[#e5a93c] flex items-center justify-center shrink-0">
+<i class="fa-solid fa-calculator text-base"></i>
+</div>
+<div class="min-w-0">
+<h2 class="text-sm sm:text-base font-extrabold leading-tight">నిత్యావసరాలు (Nityavasaralu) — Monthly Essentials Calculator</h2>
+<p class="text-[11px] font-bold text-[#4a3208]">అన్ని నిత్యావసర సరుకుల పరిమాణం (Quantity) నేరుగా టైప్ చేసి లేదా +/- తో మార్చుకుంటూ ఆర్డర్ ఇవ్వండి</p>
+</div>
+</div>
+
+
+<div class="flex items-center gap-2 shrink-0">
+<span class="text-xs font-extrabold bg-white/80 text-[#14532d] px-2.5 py-1 rounded-full">₹<span id="nitya-subtotal">0</span></span>
+<button type="button" id="toggle-nitya-btn" onclick="toggleNityaCalc()" class="px-3.5 py-1.5 rounded-full bg-[#14532d] hover:bg-[#0f3d21] text-white text-xs font-extrabold flex items-center gap-1.5 transition cursor-pointer">
+<i id="nitya-chevron" class="fa-solid fa-chevron-down transition-transform duration-200"></i>
+<span id="nitya-toggle-label">Open Calculator</span>
+</button>
+</div>
+</div>
+
+
+<div id="nitya-calc-body" class="hidden p-4 space-y-3 bg-[#14532d] text-white border-t border-[#c88622]">
+<div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" id="nitya-cat-tabs">
+<button type="button" onclick="setNityaCalcCategory('ALL')" data-cat="ALL" class="nitya-tab px-3 py-1 rounded-full text-xs font-extrabold bg-[#e5a93c] text-[#14532d] shrink-0">అన్నీ (All)</button>
+<button type="button" onclick="setNityaCalcCategory('OILS')" data-cat="OILS" class="nitya-tab px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-emerald-100 hover:bg-white/20 shrink-0">నెయ్యి & నూనెలు</button>
+<button type="button" onclick="setNityaCalcCategory('RICE_MILLETS')" data-cat="RICE_MILLETS" class="nitya-tab px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-emerald-100 hover:bg-white/20 shrink-0">బియ్యం, రవ్వ & సిరిధాన్యాలు</button>
+<button type="button" onclick="setNityaCalcCategory('PULSES')" data-cat="PULSES" class="nitya-tab px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-emerald-100 hover:bg-white/20 shrink-0">పప్పులు & పల్లీలు</button>
+<button type="button" onclick="setNityaCalcCategory('SPICES_SWEET')" data-cat="SPICES_SWEET" class="nitya-tab px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-emerald-100 hover:bg-white/20 shrink-0">పసుపు, కారం, పోపులు & తీపి</button>
+<button type="button" onclick="setNityaCalcCategory('HOME_POOJA')" data-cat="HOME_POOJA" class="nitya-tab px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-emerald-100 hover:bg-white/20 shrink-0">హ్యాండ్ వాష్, సబ్బులు & పూజ</button>
+</div>
+
+
+<div id="nitya-calc-list" class="grid grid-cols-1 xl:grid-cols-2 gap-2.5 max-h-96 overflow-y-auto pr-1 text-slate-900"></div>
+
+
+<div class="pt-2 border-t border-emerald-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+<span>ఎంచుకున్నవి: <strong class="text-amber-300" id="nitya-selected-count">0</strong> • <strong class="text-emerald-300" id="nitya-total-weight">0.0 kg</strong></span>
+<button type="button" onclick="scrollToBasket()" class="px-4 py-2 rounded-full bg-[#e5a93c] hover:bg-amber-400 text-[#14532d] font-extrabold cursor-pointer">
+Calculator → Basket
+</button>
+</div>
+</div>
+</section>
+
+
+<!-- 5. ALL SARUKULU HEADINGS LIST BELOW CALCULATOR -->
+<section id="sarukulu-headings-section" class="bg-white rounded-3xl p-3.5 sm:p-4 border border-[#e2d9c8] shadow-2xs space-y-2.5">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<h3 class="text-sm sm:text-base font-extrabold text-[#14532d] flex items-center gap-2">
+<span class="w-1.5 h-4 rounded-full bg-[#14532d]"></span>
+<span>సరుకుల విభాగాల జాబితా (Shop by Grocery Category / Saruku)</span>
+</h3>
+<span class="text-xs font-extrabold text-[#8c580c]">ఎంచుకున్న విభాగం: <strong id="selected-saruku-label" class="text-[#14532d]">అన్ని విభాగాలు</strong></span>
+</div>
+<div id="sarukulu-pills" class="pill-grid"></div>
+</section>
+
+
+<!-- 6. DYNAMIC MATCHING BRANDS LIST -->
+<section id="brands-filter-section" class="bg-white rounded-3xl p-3.5 sm:p-4 border border-[#e2d9c8] shadow-2xs space-y-2.5">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<h3 class="text-sm sm:text-base font-extrabold text-[#14532d] flex items-center gap-2">
+<span class="w-1.5 h-4 rounded-full bg-[#c88622]"></span>
+<span id="brands-section-title">అన్ని బ్రాండ్ల జాబితా (All Brands)</span>
+</h3>
+<span class="text-xs font-extrabold text-[#14532d]" id="brand-count-badge">Brands</span>
+</div>
+<div id="brand-pills" class="pill-grid"></div>
+</section>
+
+
+<!-- 7. WOOCOMMERCE / E-COMMERCE FULL INDIVIDUAL ITEMS GRID -->
+<main id="product-section" class="space-y-3">
+<div class="bg-white rounded-2xl px-3.5 py-2.5 border border-[#e2d9c8] flex flex-wrap items-center justify-between gap-2 shadow-2xs">
+<div>
+<h2 class="text-sm sm:text-base font-extrabold text-[#14532d]">
+అన్ని ఉత్పత్తుల జాబితా (Individual Product Cards A–Z) <span id="product-count" class="text-xs font-bold text-[#c88622] ml-1"></span>
+</h2>
+<p id="showing-range-text" class="text-[11px] font-semibold text-slate-500">Showing individual items</p>
+</div>
+<div class="flex items-center gap-2">
+<label for="sort-select" class="text-xs font-bold text-slate-600 hidden sm:inline">Sort by:</label>
+<select id="sort-select" onchange="currentPage=1; filterProducts()" class="px-3 py-1.5 rounded-xl bg-[#f7f3eb] border border-[#d6ccb8] text-xs font-extrabold text-[#14532d] cursor-pointer">
+<option value="AZ">Name: A to Z</option>
+<option value="ZA">Name: Z to A</option>
+<option value="PRICE_LOW">Price: Low to High</option>
+<option value="PRICE_HIGH">Price: High to Low</option>
+<option value="SKU">SKU Number</option>
+</select>
+<span class="px-3 py-1.5 rounded-full bg-[#14532d] text-white text-[11px] font-bold hidden md:inline">100% Organic</span>
+</div>
+</div>
+
+
+<div id="product-grid" class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3"></div>
+<div id="pagination-controls" class="bg-white rounded-2xl p-3 border border-[#e2d9c8] flex flex-wrap items-center justify-between gap-2"></div>
+</main>
+
+
+</div>
+
+
+<!-- ==================== RIGHT STICKY "YOUR BASKET" SIDEBAR (Always Side-by-Side on Desktop/Tablet!) ==================== -->
+<aside id="persistent-basket-sidebar" class="md:col-span-4 xl:col-span-3 bg-white rounded-3xl border border-[#d6ccb8] shadow-xl overflow-hidden md:sticky md:top-28 flex flex-col">
+<div class="px-4 py-3 bg-[#14532d] text-white flex items-center justify-between gap-2 shrink-0">
+<div class="flex items-center gap-2 min-w-0">
+<i class="fa-solid fa-basket-shopping text-[#e5a93c]"></i>
+<h3 class="text-sm sm:text-base font-extrabold truncate">Your Basket (<span id="drawer-basket-count">0</span>)</h3>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<span class="text-[11px] bg-white/15 px-2 py-0.5 rounded-full font-bold text-emerald-100"><span id="sync-weight-badge">0.00 kg</span></span>
+<button type="button" onclick="resetCartItems()" title="Clear all items from basket"
+class="px-2.5 py-0.5 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-extrabold flex items-center gap-1 transition cursor-pointer">
+<i class="fa-solid fa-rotate-right text-[10px]"></i>Reset
+</button>
+</div>
+</div>
+
+
+<div id="cart-items" class="p-3 space-y-2 max-h-56 overflow-y-auto bg-[#f7f3eb]/70 border-b border-[#e2d9c8]">
+<p class="text-center text-slate-500 text-xs py-6">Your Basket is empty. ఉత్పత్తులను జోడించండి.</p>
+</div>
+
+
+<div class="p-3.5 space-y-2 bg-white shrink-0">
+<div class="flex items-center justify-between">
+<span class="text-[11px] font-extrabold text-[#14532d]">కస్టమర్ & డెలివరీ వివరాలు <span class="text-rose-600">*</span></span>
+<span id="form-error-msg" class="text-[10px] font-bold text-rose-600 hidden"></span>
+</div>
+
+
+<div class="grid grid-cols-2 gap-1.5">
+<input type="text" id="cust-name" required oninput="clearFieldError('cust-name')" placeholder="మీ పేరు (Name)*" class="px-2.5 py-1.5 text-xs border border-[#d6ccb8] rounded-xl bg-[#fcfaf5]">
+<input type="tel" id="cust-phone" required maxlength="10" oninput="this.value=this.value.replace(/\D/g,''); clearFieldError('cust-phone')" placeholder="ఫోన్ (10 అంకెలు)*" class="px-2.5 py-1.5 text-xs border border-[#d6ccb8] rounded-xl bg-[#fcfaf5]">
+</div>
+
+
+<div class="grid grid-cols-3 gap-1">
+<button type="button" id="mode-hyd-btn" onclick="setDeliveryMode('HYD_PORTER')" class="py-1.5 px-1 rounded-lg text-[10px] font-extrabold border bg-[#14532d] text-white border-[#14532d] cursor-pointer">Hyd Porter</button>
+<button type="button" id="mode-kmr-pickup-btn" onclick="setDeliveryMode('KMR_PICKUP')" class="py-1.5 px-1 rounded-lg text-[10px] font-extrabold border bg-white text-slate-700 border-[#d6ccb8] cursor-pointer">KMR Pickup</button>
+<button type="button" id="mode-kmr-door-btn" onclick="setDeliveryMode('KMR_DOOR')" class="py-1.5 px-1 rounded-lg text-[10px] font-extrabold border bg-white text-slate-700 border-[#d6ccb8] cursor-pointer">KMR Delivery</button>
+</div>
+
+
+<div id="porter-distance-box" class="bg-[#f7f3eb] border border-[#d6ccb8] rounded-xl p-2 space-y-1.5 text-xs">
+<div class="flex justify-between items-center text-[11px] font-bold">
+<span class="text-[#14532d]">ముషీరాబాద్ నుండి దూరం:</span>
+<button type="button" onclick="detectGPSDistanceFromMusheerabad()" class="px-2 py-0.5 rounded bg-[#14532d] text-white text-[10px] cursor-pointer">Current GPS</button>
+</div>
+<div class="flex gap-1">
+<input type="text" id="cust-landmark" oninput="clearFieldError('cust-landmark')" placeholder="Landmark / Area..." class="flex-1 px-2 py-1 text-[11px] bg-white border border-[#d6ccb8] rounded-lg min-w-0">
+<button type="button" id="lookup-landmark-btn" onclick="calculateDistanceFromLandmark()" class="px-2 py-1 bg-[#c88622] text-white rounded-lg text-[10px] font-extrabold shrink-0 cursor-pointer">Find KM</button>
+</div>
+<div class="grid grid-cols-3 gap-1">
+<select id="area-select" onchange="onAreaSelect()" class="col-span-2 px-1.5 py-1 text-[10px] bg-white border border-[#d6ccb8] rounded-lg">
+<option value="">-- ఏరియా ఎంచుకోండి --</option>
+<option value="2">Musheerabad (~2 km)</option>
+<option value="4">Secunderabad (~4 km)</option>
+<option value="5.5">Himayatnagar (~5.5 km)</option>
+<option value="8.5">Ameerpet (~8.5 km)</option>
+<option value="11">Banjara Hills (~11 km)</option>
+<option value="16">Kukatpally (~16 km)</option>
+<option value="19">Hitech City (~19 km)</option>
+<option value="22">Gachibowli (~22 km)</option>
+</select>
+<input type="number" id="distance-km" step="0.5" min="0" placeholder="KM*" oninput="clearFieldError('distance-km'); updateAllUI()" class="px-2 py-1 text-xs font-extrabold bg-white border border-[#d6ccb8] rounded-lg">
+</div>
+<div id="porter-vehicle-status" class="text-[10px] font-bold text-[#14532d] flex justify-between">
+<span>Two-Wheeler (≤20kg)</span><span>Base ₹45 + ₹11/km</span>
+</div>
+</div>
+
+
+<textarea id="cust-address" rows="2" required oninput="clearFieldError('cust-address')" placeholder="పూర్తి డెలివరీ చిరునామా (ఇంటి నం., ఏరియా)*" class="w-full px-2.5 py-1.5 text-xs border border-[#d6ccb8] rounded-xl bg-[#fcfaf5] resize-none"></textarea>
+
+
+<div class="bg-[#f7f3eb] p-2.5 rounded-xl border border-[#e2d9c8] space-y-1 text-xs">
+<div class="flex justify-between text-slate-600"><span>Subtotal:</span><span class="font-bold text-slate-900">₹<span id="subtotal">0.00</span></span></div>
+<div class="flex justify-between text-rose-600 font-bold"><span>Slab Discount (<span id="discount-percent">0</span>%):</span><span>- ₹<span id="discount-amount">0.00</span></span></div>
+<div class="flex justify-between text-[#8c580c] font-bold"><span id="delivery-label">Porter Delivery:</span><span>+ ₹<span id="delivery-charge">0.00</span></span></div>
+<div class="flex justify-between text-base font-extrabold text-[#14532d] pt-1 border-t border-[#d6ccb8]"><span>Total to Pay:</span><span>₹<span id="final-total">0.00</span></span></div>
+</div>
+
+
+<button type="button" onclick="sendAdminWhatsAppMessage()" class="w-full py-2.5 rounded-2xl bg-[#14532d] hover:bg-[#0f3d21] text-white font-extrabold text-sm shadow-md flex flex-col items-center justify-center leading-tight transition cursor-pointer">
+<span class="flex items-center gap-1.5"><i class="fa-brands fa-whatsapp text-lg text-[#4ade80]"></i> Order on WhatsApp</span>
+<span class="text-[10px] font-semibold text-emerald-200">వాట్సాప్ ద్వారా ఆర్డర్ చేయండి (Pre-Paid)</span>
+</button>
+</div>
+</aside>
+
+
+</div>
+
+
+<!-- ==================== WELCOME NOTICE MODAL (Fixed Close Behavior) ==================== -->
+<div id="welcome-popup" onclick="if(event.target === this) closeWelcomePopup()" class="fixed inset-0 z-50 flex items-center justify-center p-3.5 sm:p-4 bg-slate-950/75 backdrop-blur-xs">
+<div class="bg-white rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border-2 border-[#14532d]/30 max-h-[90vh] overflow-y-auto space-y-3 text-xs sm:text-sm">
+<div class="flex items-center justify-between pb-2.5 border-b border-slate-200">
+<div class="flex items-center gap-2.5">
+<div class="w-10 h-10 rounded-xl bg-[#14532d] text-[#e5a93c] flex items-center justify-center font-extrabold text-sm">VN</div>
+<div>
+<h3 class="text-base sm:text-lg font-extrabold text-[#14532d]">VAAAV NATURALS</h3>
+<p class="text-[11px] font-semibold text-[#c88622]">100% Organic & Natural Digital Showroom</p>
+</div>
+</div>
+<button type="button" onclick="closeWelcomePopup()" aria-label="Close Notice" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-rose-100 hover:text-rose-700 flex items-center justify-center cursor-pointer transition">
+<i class="fa-solid fa-xmark text-base"></i>
+</button>
+</div>
+<div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 font-bold text-emerald-950">భాగ్యనగర్ / హైద్రాబాద్ / సికింద్రాబాద్ / సైబరాబాద్ వాసులకు మన ఆర్గానిక్ ఉత్పత్తుల సేవలు ప్రారంభం అయ్యాయి.</div>
+<div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-300 text-amber-950 font-semibold">
+<strong class="block text-amber-900 mb-1">గమనిక:</strong>
+Organic Produce ధర ఎక్కువై భారం, తోడుగా Customer లకు Door Delivery రవాణా చార్జీలు భారం అవుతున్నాయి; అనే ఉద్దేశంతో మనకొరకు మనం Discount లను ప్రవేశపెట్టుకున్నాము - Compensation ఆధారంగా Comfort feel అవుదాం, మీ కృషి అవసరం; మున్ముందు Natural Farming వి మరిన్ని ఉత్పత్తులు అందించడానికి ఇదే మన తొలిమెట్టు - ధన్యవాదములు.
+</div>
+<div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-950 font-semibold">
+<strong class="block text-rose-900 mb-1">ఆర్డర్ & డెలివరీ నియమాలు:</strong>
+<ul class="list-disc pl-4 space-y-1">
+<li>ప్రస్తుతం <strong>Pre Paid Order</strong> పద్దతిన మనము పని చేస్తుకుంటున్నాము.</li>
+<li>మీ ఆర్డర్ లోని సరుకులు లభ్యత చూసి <strong>confirmation మీతో తీసుకున్న తర్వాత</strong> ఆర్డర్ డెలివరీ చేయబడును.</li>
+<li>ప్రతి రోజు <strong>6:00 PM తర్వాత</strong> సరుకులు <strong>"పోర్టర్" (Porter)</strong> ద్వారా డోర్ డెలివరీ కు ఇవ్వబడతాయి.</li>
+<li>అనుకోని పరిస్థితులలో delivery కి <strong>1 నుంచి 2 రోజులు</strong> పట్టవచ్చు - అన్యదా భావింపక సహకరించగలరు.</li>
+</ul>
+</div>
+<div class="p-3 rounded-2xl bg-sky-50 border border-sky-200 font-bold text-sky-950">Kamareddy వారికి Shop Pickup మరియు Door Delivery సదుపాయం కలదు.</div>
+<button type="button" onclick="closeWelcomePopup()" class="w-full py-3 rounded-full bg-[#14532d] hover:bg-[#0f3d21] text-white font-extrabold text-sm shadow-md cursor-pointer">షాపింగ్ ప్రారంభిద్దాము (Continue to Store)</button>
+</div>
+</div>
+
+
+<!-- ==================== OFFERS MODAL ==================== -->
+<div id="offers-modal" onclick="if(event.target === this) toggleOffersModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+<div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl border border-[#e2d9c8] space-y-3">
+<div class="flex justify-between items-center border-b pb-2.5">
+<h3 class="text-base font-extrabold text-[#14532d]"><i class="fa-solid fa-tags text-[#c88622] mr-1.5"></i>స్లాబ్ డిస్కౌంట్ ఆఫర్లు</h3>
+<button type="button" onclick="toggleOffersModal()" class="w-7 h-7 rounded-full bg-slate-100 cursor-pointer">×</button>
+</div>
+<div class="grid grid-cols-2 gap-2 text-xs font-extrabold">
+<div class="p-2.5 bg-emerald-50 text-[#14532d] border border-emerald-200 rounded-xl">Above ₹5,000 → 2% OFF</div>
+<div class="p-2.5 bg-emerald-50 text-[#14532d] border border-emerald-200 rounded-xl">Above ₹6,000 → 3.5% OFF</div>
+<div class="p-2.5 bg-emerald-50 text-[#14532d] border border-emerald-200 rounded-xl">Above ₹7,000 → 5% OFF</div>
+<div class="p-2.5 bg-emerald-50 text-[#14532d] border border-emerald-200 rounded-xl">Above ₹8,000 → 6.5% OFF</div>
+<div class="p-2.5 bg-emerald-50 text-[#14532d] border border-emerald-200 rounded-xl">Above ₹9,000 → 8% OFF</div>
+<div class="p-2.5 bg-emerald-50 text-[#14532d] border border-emerald-200 rounded-xl">Above ₹10,000 → 10% OFF</div>
+</div>
+</div>
+</div>
+
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="bg-[#14532d] text-emerald-100 border-t border-emerald-900 py-8 mt-8">
+<div class="max-w-[1680px] mx-auto px-3 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+<div>
+<strong class="text-[#e5a93c] text-base">VAAAV NATURALS (NFPCL)</strong>
+<p class="text-emerald-200/80 mt-1">5-3-221, Vidyanagar, Kamareddy & Musheerabad Hub (Hyderabad), Telangana</p>
+</div>
+<a href="https://api.whatsapp.com/send?phone=918885445486" target="_blank" class="px-4 py-2 rounded-full bg-[#c88622] hover:bg-[#b07319] text-white font-extrabold">
+<i class="fa-brands fa-whatsapp mr-1.5"></i>+91 888 5445 486
+</a>
+</div>
+</footer>
+
+
+<script>
+const MUSHEERABAD_COORDS = { lat: 17.4184, lng: 78.5015 };
+let deliveryMode = "HYD_PORTER";
+let currentPage = 1;
+const ITEMS_PER_PAGE = 48;
+
+
+// ==================== RELIABLE POPUP & MODAL HANDLERS ====================
+function closeWelcomePopup() {
+const el = document.getElementById("welcome-popup");
+if (el) {
+el.classList.add("hidden");
+el.style.display = "none";
+}
+}
+
+
+function openWelcomePopup() {
+const el = document.getElementById("welcome-popup");
+if (el) {
+el.classList.remove("hidden");
+el.style.display = "flex";
+}
+}
+
+
+function toggleOffersModal() {
+const el = document.getElementById("offers-modal");
+if (!el) return;
+const isHidden = el.classList.contains("hidden") || el.style.display === "none";
+if (isHidden) {
+el.classList.remove("hidden");
+el.style.display = "flex";
+} else {
+el.classList.add("hidden");
+el.style.display = "none";
+}
+}
+
+
+document.addEventListener("keydown", function(e) {
+if (e.key === "Escape") {
+closeWelcomePopup();
+const off = document.getElementById("offers-modal");
+if (off) { off.classList.add("hidden"); off.style.display = "none"; }
+}
+});
+
+
+function toggleFamilyPlanner() {
+const body = document.getElementById("family-planner-body");
+const label = document.getElementById("family-toggle-label");
+const chev = document.getElementById("family-chevron");
+const isHidden = body.classList.toggle("hidden");
+label.innerText = isHidden ? "Open Planner" : "Hide Planner";
+chev.style.transform = isHidden ? "rotate(0deg)" : "rotate(180deg)";
+}
+
+
+function openFamilyPlannerPanel() {
+const body = document.getElementById("family-planner-body");
+if (body.classList.contains("hidden")) toggleFamilyPlanner();
+}
+
+
+function resetFamilyPlanner() {
+["m-child","m-teen","m-senior","f-child","f-teen","f-senior"].forEach(id => document.getElementById(id).value = 0);
+document.getElementById("m-adult").value = 1;
+document.getElementById("f-adult").value = 1;
+manualFamilyExtras = [];
+selectedFamilyVariantBySlot = {};
+calculateFamilyEssentials();
+}
+
+
+function toggleNityaCalc() {
+const body = document.getElementById("nitya-calc-body");
+const label = document.getElementById("nitya-toggle-label");
+const chev = document.getElementById("nitya-chevron");
+const isHidden = body.classList.toggle("hidden");
+label.innerText = isHidden ? "Open Calculator" : "Hide Calculator";
+chev.style.transform = isHidden ? "rotate(0deg)" : "rotate(180deg)";
+}
+
+
+function openNityaCalcPanel() {
+const body = document.getElementById("nitya-calc-body");
+if (body.classList.contains("hidden")) toggleNityaCalc();
+}
+
+
+function resetCartItems() {
+if (Object.keys(cart).length === 0) return;
+cart = {};
+updateAllUI();
+}
+
+
+function scrollToBasket() {
+document.getElementById("persistent-basket-sidebar").scrollIntoView({ behavior: "smooth" });
+}
+
+
+function setDeliveryMode(mode) {
+deliveryMode = mode;
+["mode-hyd-btn", "mode-kmr-pickup-btn", "mode-kmr-door-btn"].forEach(id => {
+document.getElementById(id).className = "py-1.5 px-1 rounded-lg text-[10px] font-extrabold border bg-white text-slate-700 border-[#d6ccb8] cursor-pointer";
+});
+const porterBox = document.getElementById("porter-distance-box");
+if (mode === "HYD_PORTER") { document.getElementById("mode-hyd-btn").className = "py-1.5 px-1 rounded-lg text-[10px] font-extrabold border bg-[#14532d] text-white border-[#14532d] cursor-pointer"; porterBox.classList.remove("hidden"); }
+else if (mode === "KMR_PICKUP") { document.getElementById("mode-kmr-pickup-btn").className = "py-1.5 px-1 rounded-lg text-[10px] font-extrabold border bg-[#c88622] text-white border-[#c88622] cursor-pointer"; porterBox.classList.add("hidden"); }
+else { document.getElementById("mode-kmr-door-btn").className = "py-1.5 px-1 rounded-lg text-[10px] font-extrabold border bg-[#c88622] text-white border-[#c88622] cursor-pointer"; porterBox.classList.add("hidden"); }
+updateAllUI();
+}
+
+
+function computeRoadKmFromMusheerabad(lat, lng) {
+const R = 6371, dLat = ((lat - MUSHEERABAD_COORDS.lat) * Math.PI) / 180, dLon = ((lng - MUSHEERABAD_COORDS.lng) * Math.PI) / 180;
+const a = Math.sin(dLat/2)**2 + Math.cos(MUSHEERABAD_COORDS.lat*Math.PI/180)*Math.cos(lat*Math.PI/180)*Math.sin(dLon/2)**2;
+return Math.max(1, +(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a)) * 1.25).toFixed(1));
+}
+
+
+async function calculateDistanceFromLandmark() {
+const landmarkInput = document.getElementById("cust-landmark").value.trim();
+if (!landmarkInput || landmarkInput.length < 3) {
+showFieldError("cust-landmark", "దయచేసి Landmark / Area పేరు నమోదు చేయండి!");
+return;
+}
+const btn = document.getElementById("lookup-landmark-btn");
+btn.disabled = true; btn.innerText = "...";
+try {
+const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(landmarkInput + ', Hyderabad, Telangana, India')}`);
+const data = await res.json();
+if (data && data.length > 0) {
+const roadKm = computeRoadKmFromMusheerabad(parseFloat(data[0].lat), parseFloat(data[0].lon));
+document.getElementById("distance-km").value = roadKm;
+clearFieldError("distance-km");
+updateAllUI();
+} else {
+window.open(`https://www.google.com/maps/dir/?api=1&origin=Musheerabad,+Hyderabad&destination=${encodeURIComponent(landmarkInput + ', Hyderabad')}&travelmode=driving`, "_blank");
+}
+} finally {
+btn.disabled = false; btn.innerText = "Find KM";
+}
+}
+
+
+function detectGPSDistanceFromMusheerabad() {
+if (!navigator.geolocation) return alert("GPS సపోర్ట్ లేదు.");
+navigator.geolocation.getCurrentPosition(pos => {
+document.getElementById("distance-km").value = computeRoadKmFromMusheerabad(pos.coords.latitude, pos.coords.longitude);
+clearFieldError("distance-km"); updateAllUI();
+});
+}
+
+
+function onAreaSelect() {
+const val = document.getElementById("area-select").value;
+if (val) { document.getElementById("distance-km").value = val; clearFieldError("distance-km"); updateAllUI(); }
+}
+
+
+function parseWeightInKg(qtyStr) {
+if (!qtyStr) return 0.25;
+const str = qtyStr.toLowerCase().trim(), numMatch = str.match(/(\d+(\.\d+)?)/), val = numMatch ? parseFloat(numMatch[1]) : 1;
+if (str.includes("kg") || str.includes("ltr")) return val;
+if (str.includes("gm") || str.includes("ml") || /\d+\s*g\b/.test(str)) return val / 1000;
+if (str.includes("tablet") || str.includes("nos") || str.includes("pc") || str.includes("stick") || str.includes("cone") || /\d+n\b/.test(str)) return Math.max(0.1, val * 0.015);
+return 0.25;
+}
+
+
+function calculateSyncedPorterDelivery(km, totalWeightKg) {
+if (deliveryMode === "KMR_PICKUP") return { charge: 0, vehicleName: "Kamareddy Shop Pickup", baseFare: 0, perKmRate: 0 };
+if (deliveryMode === "KMR_DOOR") return { charge: 30, vehicleName: "Kamareddy Local Delivery", baseFare: 30, perKmRate: 0 };
+const dist = parseFloat(km) || 0, weight = parseFloat(totalWeightKg) || 0;
+let vehicleName = "Two-Wheeler (≤20kg)", baseFare = 45, perKmRate = 11;
+if (weight > 500) { vehicleName = "Tata Ace (>500kg)"; baseFare = 280; perKmRate = 24; }
+else if (weight > 20) { vehicleName = "Three-Wheeler Auto (20-500kg)"; baseFare = 200; perKmRate = 20; }
+return { charge: dist > 0 ? (dist <= 2 ? baseFare : Math.round(baseFare + (dist - 2) * perKmRate)) : 0, vehicleName, baseFare, perKmRate };
+}
+
+
+// ==================== COMPLETE BRANDS & FULL INDIVIDUAL CATALOG ====================
+const rawCatalog = {
+"Arogya Rahasya": [[1,"Rock Salt Powder","1 kg",65],[2,"Rock Salt Granules","1 kg",70],[3,"Trifala Churn","200 gms",75],[4,"Gomutra Ark","1 Ltr",175],[5,"Gomutra Ark","500 ml",90],[6,"Gomutra Ark","200 ml",40],[7,"Amla Churn","200 gms",90],[8,"Harad Churn (Karakkaya)","200 gms",55],[9,"Baheda Churn (Taanikaya)","200 gms",55],[10,"Ashwagandha Churn","200 gms",250],[11,"Arjuna Churn","200 gms",60],[12,"Prana Shakti Nasal Drops (Desi Cow Ghee)","15 ml",38],[13,"Maha Prana Shakti Nasal Drops (Panchagavya Ghrit)","15 ml",85],[14,"Herbal Gomutra Floor Cleaner","1 Ltr",95],[15,"Desi Cow Ghee","1 Kgs",1475],[16,"Desi Cow Ghee (Glass Bottle)","400 gms",600],[17,"Safflower Oil (Karadi / Kusuma Nune)","1 Ltr",350],[18,"Safflower Oil (Karadi / Kusuma Nune)","5 Ltr",1725],[19,"Safflower Oil (Karadi / Kusuma Nune) - Bulk","35 Ltrs",9450],[20,"Mahabeera Seeds","200 gms",100],[21,"Sabja Seeds","200 gms",150],[22,"Roasted Channa","500 gms",90],[23,"Phool Makhana","50 gms",115],[24,"Phool Makhana","250 gms",560],[25,"Cow Dung Cake (Small)","10 Nos",25],[26,"Cow Dung Cake (Big)","5 Nos",65],[27,"OH NATURAL BROWN SUGAR","1 kg",120],[28,"ECO ANJANEYA","500ml",475],[29,"Rajesh Choona-140g","140 gms",20]],
+"Gow Durbar": [[30,"Agarbathi Blue (Bharatha Devadaru) (12+1 Free)","75 gms",60],[31,"Agarbathi Sandal (Ramayana) (12+1 Free)","75 gms",60],[32,"Agarbathi Gold (Bhagavatha Mallika) (12+1 Free)","75 gms",60],[33,"Agarbathi Kasturi (12+1 Free)","75 gms",60],[34,"Agarbathi Bilwapatra (12+1 Free)","75 gms",60],[35,"Agarbathi Thulasi (12+1 Free)","75 gms",60],[36,"Agarbathi Woods (12+1 Free)","75 gms",60],[37,"Yagnadhara Dhoop Cones","31 Cones",70],[38,"Sambrani Dhoop Cones","40 gms",30],[39,"Sambrani Cup Dhoop","10pc",96],[40,"Dhoop Sticks (15)","15 Sticks",20],[41,"Agarbathi Blue Zipper","150 gms",110],[42,"Agarbathi Sandal Zipper","150 gms",110],[43,"Agarbathi Bilwapatra Zipper","150 gms",110],[44,"Agarbathi Kasthuri Zipper","150 gms",110],[45,"Agarbathi Woods Zipper","150 gms",110],[46,"Agarbathi Blue 16\" long","110 gms",95],[47,"Camphor (Pouch)","50 gms",110],[48,"Sree Chandanam (Pouch)","50 gms",40],[49,"Chandan (Box)","50 gms",50],[50,"Kumkum Red","50 gms",30],[51,"Kumkum Maroon","50 gms",30],[52,"Turmeric","50 gms",25],[53,"Aishwarya Deepam Oil","700 ml",250],[54,"Aishwarya Deepam Oil","1 Ltr",350],[55,"Punya Deepam Oil","1Ltr",330],[56,"27 Herbs Hair Oil","120 ml",150],[57,"7 Herbs Shampoo","275 ml",125],[58,"Sandal Soap","90G",45],[59,"Nava Soap","90G",45],[60,"Thulasi Soap","90G",45],[61,"Yuva Soap","90G",45],[62,"Hand Wash","250 ml",70]],
+"Sanatan Sanstha": [[63,"Soap : Neem","75 gms",25],[64,"Soap : Tulasi","75 gms",25],[65,"Soap : Ashtagandha","75 gms",25],[66,"Soap : Jasmine","75 gms",25],[67,"Soap Premium : Panchamrut","75 gms",31],[68,"Soap Premium : Sandalwood","75 gms",31],[69,"Soap Premium : Ubtan","75 gms",31],[70,"Kumkum","20 gms",30],[71,"Kumkum","100 gms",110],[72,"Ashtagandha Powder","20 gms",45],[73,"Ashtagandha Powder","100 gms",170],[74,"Attar Chameli / Jasmine","5 ml",35],[75,"Attar Sandalwood","5 ml",55],[76,"Attar Mogra","5 ml",35],[77,"Attar Kevada","5 ml",35],[78,"Camphor","500 gms",1150],[79,"Camphor","100 gms",250],[80,"Camphor","35 gms",100],[81,"Camphor","10 gms",30],[82,"Trifala Churn","100 gms",45],[83,"Dant Manjan (Tooth Powder)","40 gms",40],[84,"Dant Manjan (Tooth Powder)","80 gms",60],[85,"Chandan (Sandal) Agarbatti","150 gms",75],[86,"Jasmine (Chameli) Agarbatti","150 gms",75],[87,"Kewda Agarbatti","150 gms",75],[88,"Kanakchampa Agarbatti","150 gms",75],[89,"Rajnigandha Agarbatti","150 gms",75],[90,"Gomutra Ark","50 ml",14],[91,"Gomutra Ark","200 ml",56],[92,"Ubtan (Bath Powder)","100 gms",85],[93,"3 in One Agarbathi","100 gms",60],[95,"Ashtagandha Agarbathi","100 gms",60],[96,"Chandan Agarbathi","100 gms",60]],
+"Goseva": [[97,"Dant Manjan","50 gms",70],[98,"Dant Manjan","100 gms",108],[99,"Gau Amrit Soap","75 gms",62],[100,"Ang Rakshak Soap","75 gms",38],[101,"Gopika Soap","75 gms",49],[102,"Saatvik Dhoop","12 pcs",60],[103,"Pachanamrit","60 gms",80],[104,"Angamardanam Tailam","60 ml",80],[105,"Goreal Soap","68 gms",27],[106,"Hawan Samagri","200 gms",50],[107,"Carbon Soap","75 gms",49],[108,"Aloevera Soap","75 gms",54],[109,"Chandan Soap","75 gms",49],[110,"Jasmine Soap","75 gms",49],[111,"Aloevera Shampoo","100 ml",76],[112,"Fruit Face Wash","50 ml",70],[113,"Neem Hand Wash","200 ml",105],[114,"Body Moisturising Lotion","100 ml",90],[115,"Aloevera Shampoo","500 ml",303],[116,"Gugal Agarbatti","70 gms",55],[117,"Suvas Agarbatti","70 gms",55],[118,"Chandan Agarbatti","70 gms",55],[119,"Milk Powder","100 gms",110],[120,"Milk Powder","500 gms",494],[121,"Arjun Go Ark","500 ml",234],[122,"Arjun Vati (Tablets)","120 Nos",149],[123,"Chobchini Go Ark","500 ml",281],[124,"Dish Wash Gel","250 ml",95],[125,"Dish Wash Gel","500 ml",160],[126,"Gomutra Ghanvati Tablets","120 Nos",140],[127,"Giloy Go Ark","500 ml",224],[128,"Giloy Vati (Tablets)","120 Nos",150],[129,"Gudmaradi Go Ark","500 ml",403],[130,"Haritaki Vati (Tablets)","120 Nos",100],[131,"Kanchanar Go Ark","500 ml",234],[132,"Madhu Vati (Tablet)","120 Nos",150],[133,"Marham (Balm / Ointment)","15 gms",40],[134,"Panchgavya Ghrit","250 ml",900],[135,"Punarva Go Ark","500 ml",225],[136,"Punarva Vati (Tablets)","120 Nos",150],[137,"Raktasuddhi Go Ark","500 ml",291],[138,"Toilet Cleaner","500 ml",76],[139,"Tulsi Go Ark","500 ml",240],[140,"Tulsi Vati (Tablets)","120 Nos",100],[141,"Ubtan Powder","100 gms",47],[142,"Gugal Dhoop","20pcs",50],[144,"Chandan Dhoop","20pcs",50],[145,"Oxyjal","200g",61]],
+"Goratna": [[146,"Amla Shampoo","200 ml",80],[147,"Reetha Shampoo","200 ml",80],[148,"Kala Tel","50 ml",80],[149,"Chandan Dhoop Sticks","20 sticks",30],[150,"Netra Jyoti","10 ml",45],[151,"Karna Sudha","10 ml",45],[152,"Gopala Dhoop","100 gms",30],[153,"Mukta Dish Wash Powder","500 gms",35],[154,"Pearl Shampoo","200 ml",72]],
+"Amlamrut": [[155,"AMLA CANDY (SWEET)","125 gms",100],[156,"AMLA CANDY (SWEET)","250 gms",190],[157,"AMLA CANDY (SWEET)","500 gms",360],[158,"GINGER CANDY","125 gms",110],[159,"GINGER CANDY","250 gms",200],[160,"GINGER CANDY","500 gms",380],[161,"MASALA CANDY","125 gms",110],[162,"MASALA CANDY","250 gms",180],[163,"MASALA CANDY","500 gms",340],[164,"SALTED CANDY","125 gms",110],[165,"SALTED CANDY","250 gms",180],[166,"SALTED CANDY","500 gms",340],[167,"AMLA PACHAK","100 gms",100],[168,"AMLA PACHAK","250 gms",210],[169,"AMLA PACHAK","500 gms",370],[170,"SALTED AMLA","40 gms",85],[171,"SALTED AMLA","80 gms",155],[172,"AMLA PICKLE","250 gms",90],[173,"AMLA PICKLE","500 gms",149],[174,"AMLA PICKLE","1 Kg",300],[175,"AMLA MURABBA","500 gms",135],[176,"HONEY MURABBA","500 gms",240],[177,"HONEY","300 gms",160],[178,"AMLA JAM","250 gms",90],[179,"AMLA BITE","200 gms",125],[180,"AMLA KATLI","200 gms",170],[181,"AMLA LADDU","200 gms",115],[182,"AMLA SQUASH","650 ml",110],[183,"GINGER SQUASH","650 ml",125],[184,"JAGGERY CANDY","250 g",220],[185,"AML JAGGERY MURABBA-1KG","1kg",290]],
+"Health Sutra": [[186,"RAGI FLAKES-250G(1+1)","250 gms",119],[187,"HEA BAJRA FLAKES-250G(1+1)","250 gms",119],[189,"HEA JOWAR FLAKES-250G(1+1)","250 gms",119],[190,"Jowar Idly Rawa","500 gms",65],[191,"Jowar Upma Rawa","500 gms",65],[192,"Yellow Jowar Rawa","500 gms",99],[193,"Millet Idly Rawa","500 gms",65],[194,"Millet Upma Rawa","500 gms",65],[195,"Ragi idly Rawa","500 gms",70],[196,"Ragi Upma Rama","500 gms",70],[197,"Ragi Biscuits","100 gms",45],[198,"Jowar Biscuis","100 gms",45]],
+"Books": [[199,"Khadarvali Book Siridhanyalu Millets (Hindi, Telugu)","1 Nos",100],[200,"Khadarvali Book Siridhanyalu Millets (English)","1 Nos",150],[201,"Millet Recipe Book Hindi (Pakasiri)","1 Nos",300],[202,"Millet Recipe Book English (Pakasiri)","1 Nos",200],[203,"Millet Recipe Book Telugu","1 Nos",250]],
+"Millets": [[204,"Barnyard Millets (Oodalu)","1Kg",160],[205,"Foxtail Millets (Korralu)","1Kg",105],[206,"Kodo Millet (Arikelu)","1Kg",110],[207,"Little Millet (Samalu)","1Kg",145],[208,"Browntop Millet (Andu Korralu)","1Kg",225],[209,"Finger Millet (Ragi)","1Kg",85],[210,"Jowar Millet (Sorghum)","1Kg",85],[211,"Pearl Millet (Bajara)","1Kg",65],[212,"Aro Proso Millet","1Kg",165],[213,"Aro Yellow Jowar","1Kg",105]],
+"Being Desi": [[214,"Groundnut Oil","1 ltr",380],[215,"Groundnut Oil","5 Ltr",1975],[216,"Black Sesame Oil","1 ltr",520],[217,"Black Sesame Oil","500 ml",260],[218,"Black Sesame Oil","5 Ltr",2475],[219,"White Sesame Oil","1 ltr",520],[220,"White Sesame Oil","500 ml",260],[221,"White Sesame Oil","5 ltr",2575],[222,"Coconut Oil","1 ltr",725],[223,"Coconut Oil","500 ml",340],[224,"Coconut Oil","200 ml",180],[225,"Coconut Oil","5 ltr",3275],[226,"Mustard Oil (Black Mustard)","1 ltr",390],[227,"Mustard Oil (Black Mustard)","500 ml",200],[228,"Mustard Oil (Black Mustard)","5ltr",1925],[229,"Black Tooth Powder","50 gms",65],[230,"Virgin Coconut Oil","500 ml",580],[231,"Castor Oil","200 ml",120],[232,"Panch Tulsi","25 ml",95],[234,"Aerosol Spray (Mosquito Spray)","100 ml",190],[235,"Palm Jaggery","250 gms",120],[236,"Foxtail Millet Noodles","200 gms",70],[237,"Little Millet Noodle","200 gms",70],[238,"Kodo Millet Noodles","200 gms",70],[239,"Ragi Noodles","200 gms",70],[240,"Bajra Millet Noodles","200 gms",70],[241,"Red Rice Noodles","200 gms",70],[242,"Barley Noodles","200 gms",70],[243,"Mix Millet Noodles","200 gms",70],[244,"Forest Honey","250 gms",250],[245,"Chawanprash","500gms",375],[246,"Mosquito Roller","15ml",70],[247,"Red Tooth powder","50G",65],[248,"Brown Sugar","1Kg",135],[249,"Black Henna","40g",140],[250,"Natural edible gum","100g",150]],
+"Novel & Maruthi": [[251,"Tender Coconut Water","11 gms",12],[252,"Swasa Kalpa Liquid","180 ml",375],[253,"Kasakalpa (Cough Syrup)","100ML",180]],
+"Gaunaturals": [[254,"Herbal Bath Powder (Sunni Pindi)","200 gms",100],[255,"Netranajan Kajal","1 Nos",80],[256,"Surabhi Hand Made Soap","100 gms",63],[257,"Omu Water","200 ml",66],[258,"Castor Oil","100ml",95],[259,"Neem Oil","100ml",85],[260,"Balm","10gms",66],[261,"Dhant Manjan Powder","50Gm",57],[262,"Eye Drops","10ML",57],[263,"Natural Henna Mix","125gms",150],[264,"Jaggery Tea","100gms",70],[265,"Henna Shampoo","180 ml",98],[266,"Dish Wash Powder","450 gms",90],[267,"Lip Balm","15 gms",54],[268,"Pain Relief Oil","50 ml",90],[269,"Surabhi Natural Dhoop Sticks","10 Pics",50],[270,"Surabhi - Panchgavya Shampoo","200 ml",98],[271,"Reeta - Panchgavya Shampoo","180 ml",107],[272,"Rose Water","100 ml",70],[273,"Baby Massage Oil","100 ml",116],[274,"Mosquito Dhoop Stick","20N",40],[275,"Alovera Gel (Plain)","100 gms",89],[276,"Gulab Gel (Rose + Aloevera Gel)","100 gms",98],[277,"Saffron Gel (Saffron + Aloevera Gel)","100 gms",112],[279,"Sambrani Powder","125gms",120],[280,"Carbon Tooth Powder","50Gm",47]],
+"Sampradaayam": [[281,"Peanut Moringa Chikki (Per Box=12pkts)","80 gms",35],[282,"Til-Sim Sim (Sesame) Chikki (Per Box=12pkts)","80 gms",35],[283,"Peanut Chikki (Per Box=12pkts)","80 gms",35],[284,"Flaxseeds Spice Powder","100 gms",69],[285,"Moringa Leaf Spice Powder","100 gms",69],[286,"Curryleaf Spice Powder","100 gms",69],[287,"Bittergourd Spice Powder","100 gms",69],[288,"Peanut Spice Powder","100 gms",60],[289,"Moringa Papad'z","80 gms",40],[290,"Millet Papad (Yellow Jowar)","80 gms",40],[291,"Flaxi-Masala Papad","80 gms",40],[292,"Turmeric / Haldi (Naturally Farmed)","150 gms",80],[293,"Flaxseeds (Raw)","250 gms",50],[294,"Roasted Flaxseeds","100 gms",33],[295,"Raw Moringa Leaf Powder","100 gms",99],[296,"Ragi Javaa (Sprouted & Roasted)","500gms",89],[297,"Niger Seeds (Raw)","100gms",35],[298,"Sampradaayam Bath Powder","125 gms",60],[299,"Brown Rice (Naturally Farmed)","1 kg",99],[300,"Palm Crystals / Thati Kalakanda","150 gms",70],[301,"ANG. Peanut Moringa Chikki (25P+2P Free)","1 Jar",250],[302,"ANG. Peanut Spirulina Chikki (25P+2P Free)","1 Jar",250],[303,"SAM FLAXI NUTRI BAR-20G (30P+2P Free)","1 Jar",300],[304,"Peanut Chikki (45pkts) Each-5rs","1 Jar",225],[305,"Peanut & Millet Chikki (45pkts) Each-5rs","1 Jar",225],[306,"Peanut & Rajgira Chikki (45pkts) Each-5rs","1 Jar",225],[307,"Murmura laddu","70g",30],[308,"Rajgira laddu","85g",35],[309,"Jowar millet laddu","90g",40],[310,"Fried gram laddu","200g",70],[311,"Peanut laddu","200g",70],[312,"Till laddu","200g",80],[313,"Korragavvalu","100gms",50],[314,"Date Bites","250g",149],[315,"Dry Fruit Bites","200g",299]],
+"Dwibhashi": [[316,"Mandara Oil","100 ml",160],[317,"Mandara Oil","200 ml",281],[318,"Eucalyptus Oil","50 ml",210],[319,"Clove Oil","3Ml",60],[320,"Madiphala Juice","200Ml",150],[321,"Madiphala Rasam","100Ml",80],[322,"Omu Water","100gms",50],[323,"Omu Water","200gms",90],[324,"Omu Water","500gms",150],[326,"Foot Cream","30 gms",85],[327,"Wheat Grass Powder","100 gms",400]],
+"360 Super Foods": [[328,"BAJRA RAWA","400 gms",75],[329,"BARLEY WHOLE","1 Kg",120],[330,"BARLEY WHOLE","400 gms",70],[331,"BARLY UPMA RAWA","400 gms",73],[332,"FOXTAIL UPMA RAWA","400 gms",105],[333,"FOXTAIL IDLY RAWA","400 gms",105],[334,"JOWAR DALIYA","400 gms",70],[335,"JOWAR IDLY RAWA","400 gms",70],[336,"JOWAR UPMA RAWA","400 gms",70],[337,"MAKKAI RAWA","1 Kg",135],[338,"MAKKAI RAWA","400 gms",68],[339,"MULTI MILLET IDLY RAWA","400 gms",80],[340,"MULTI MILLET UPMA RAWA","400 gms",80],[341,"RAGI FLOUR","400 gms",57],[342,"RAGI IDLY RAWA","400 gms",73],[343,"RAGI UPMA RAVA","400 gms",73],[344,"RED WHEAT RAWA","400 gms",110],[345,"WHEAT RAWA","1 Kg",80],[346,"YELLOW JOWAR DALIYA","400 gms",90],[347,"YELLOW JOWAR RAWA","450 gms",90],[348,"YELLOW JOWARUPMA RAWA","500G",75]],
+"Jaji Wicks": [[349,"Cotton Wicks (Lingam) 365Nos","1 Nos.",15],[350,"Cotton Wicks (Pulla)","1 Nos.",35],[351,"Cotton Wicks (Flower)","1 Nos.",35],[352,"Cotton Wicks (1000nos)","1 Nos.",35],[353,"Pooja Vasthram","1 Nos.",35],[354,"JAJI BATH VEG LOOFA","1 Nos.",125],[355,"JAJI POOJA VASTHRAM","1 Nos.",35]],
+"Auraganic Foods": [[356,"Cheese Makhana","70 gms",140],[357,"Onion & Cream Makhana","70 gms",140],[358,"Pepper & Salt Makhana","70 gms",140],[359,"Tomato Makhana","70 gms",140],[360,"Himalaya Salt Makhana","70 gms",140],[361,"Peri Peri Makhana","70 gms",140],[362,"AUR INDIAN MAGIC MASALA MAKHANA","70 gms",140],[363,"AUR GARLIC CHEESE MAKHANA-65G","70 gms",140]],
+"Immunit": [[364,"Bajra Noodles","175 gms",99],[365,"Barnyard Noodles","175 gms",99],[366,"Browntop Noodles","175 gms",99],[367,"Emmer Wheat Noodles","175 gms",99],[369,"Jowar Noodles","175 gms",99],[370,"Kodo Noodles","175 gms",99],[371,"Little Noodles","175 gms",99],[372,"Ragi Noodles","175 gms",99],[373,"Roasted Chana Jor","150 gms",85],[374,"Roasted Moong Jor","150 gms",95],[375,"Roasted Navratan Mix","100 gms",65],[376,"Ragi Fryums","150 gms",90],[377,"Jowar Papad","100 gms",95],[378,"Ragi Papad","100 gms",85],[379,"Jowar Murmura","200g",70],[380,"Ragi Murmura","200g",70]],
+"Four Seasons": [[381,"ALOVERA JUICE","1 Ltr",250],[382,"AMLA JUICE","1 Ltr",250],[383,"ALOEVERA AMLA JUICE","1 Ltr",250],[384,"GILOY JUICE","1 Ltr",300],[385,"KARELA JAMUN JUICE","500 ml",200],[386,"KARELA JAMUN JUICE","1 Ltr",300],[387,"NEEM JUICE","500 ml",200],[388,"NEEM KARELA JAMUN JUICE","1ltr",350],[389,"NEEM GILOY TULSI JUICE","500 ml",220],[390,"PAPAYA JUICE","500 ml",250],[391,"TRIPHALA JUICE","500 ml",200],[392,"UDAR AMRIT","500 ML",250],[393,"UDAR AMRIT","1 Ltr",400],[394,"DIABETIC CARE JUICE","1 Ltr",450],[395,"NEEM KARELA JAMUN JUICE","1 Ltr",350],[396,"ORTHO CARE","1 Ltr",400],[397,"KIDNEY CARE","1 Ltr",400],[398,"WHEAT GRASS JUICE","500 ml",250],[399,"LAUKI JUICE","500 ml",150],[400,"PATHARCHUR","500ml",250],[401,"CHOLESTEROL CARE-1LTR","1 Ltr",450],[402,"KARELA POWDER","100 gms",80],[403,"MULETHI (LICORICE)","100 gms",100],[404,"GINGER POWDER (Sonti Powder)","100 gms",80],[405,"NEEM POWDER","100 gms",80],[406,"TULSI POWDER","100 gms",80],[407,"WHEAT GRASS POWDER","100 gms",320],[408,"MORINGA POWDER","100 gms",150],[409,"DALCHINI POWDER","100 gms",120],[410,"JAMUN POWDER","100 gms",80],[411,"INDIGO POWDER","100 gms",112],[412,"SANDALWOOD POWDER","100 gms",80],[413,"REETHA POWDER","100 gms",60],[414,"SHIKAKAI POWDER","100 gms",60],[415,"AMLA POWDER","100 gms",80],[416,"AMLA REETHA SHIKAKAI POWDER","100 gms",60],[418,"GILOY TABLETS","60 Tablets",150],[419,"HADJOD TABLET","60 Tablets",180],[420,"SHATAVARI TABLET","60 Tablets",170],[421,"NEEM TABLET","60 Tablets",170],[422,"SPIRULINA CAPSULE","60 Tablets",235],[423,"FLAXSEED OIL CAPSULE","60 Tablets",328],[424,"SHILAJIT CAPSULE","60 Tablets",188],[425,"ARJUNA TABLET","60 Tablets",180],[426,"BRAHMI TABLET","60 Tablets",170],[427,"ASWAGANDA TABLET","60 Tablets",170],[428,"TRIFALA TABLET","60 Tablets",170],[429,"AMLA TABLET","60 Tablets",170],[430,"DIABLISS JAGGERY POW-750G","750G",225]],
+"Jain's": [[431,"Alum Stone (Fitkari)","500 gms",100],[432,"Babul Phalli Powder","100 gms",80],[433,"Beetroot Powder","100 gms",110],[434,"Curry Leaf Powder","100 gms",90],[435,"Carrot Powder","100 gms",150],[436,"Dalchani Powder","50 gms",90],[437,"Dora Mishri","500 gms",100],[438,"Gokhru Powder","100 gms",120],[439,"Jackfruit Powder","100 gms",200],[440,"Moringa Leaf Powder","100 gms",130],[441,"Mulethi Powder","100 gms",100],[442,"Neeli (Indigo Leaf) Powder","100 gms",130],[443,"Neem Powder","100 gms",90],[444,"Punarnava Powder","100 gms",120],[445,"Satawari Powder","100 gms",170],[446,"Shankhpushpi Powder","100 gms",120],[447,"Sounth Powder (Ginger Powder)","100 gms",150],[448,"Trikatu Powder","100 gms",250],[449,"Tulsi Powder","100 gms",130],[450,"Wheatgrass Powder","100 gms",210],[451,"Hibiscus Powder","100 gms",120],[452,"Mandara Leaf Powder","100 gms",80],[453,"Methi Powder","100 gms",80],[454,"Pipali powder","100 gms",180],[455,"Pudina Leaf Powder","100 gms",100],[456,"Reeta Powder","100 gms",60]],
+"Mangalam": [[457,"JASMINE CONE","60 gms",199],[458,"MAN LAVENDER CONE","60 gms",199],[459,"MAN MOGRA CONE","60 gms",199],[460,"MAN ORIGINAL CONE","60 gms",199],[461,"MAN ROSE CONE","60 gms",199],[463,"MAN Bhimsen Jar","100 gms",280]],
+"Haritha Herbals": [[464,"Millet Upma Mix","250 gms",160],[465,"Millet Dosa Mix","900 gms",160],[466,"Millet Khichdi","250 gms",160],[467,"Sprouted Ragi Malt","200 gms",199],[468,"Sprouted Ragi Dosa Mix","300 gms",160],[469,"Jeera Pepper Rasam Mix","100 gms",105],[470,"Six Spice Mix","100 gms",105],[471,"Curry Leaf Spice Powder","100 gms",105],[472,"Turmeric","250 gms",90],[473,"Turmeric","100 gms",45],[474,"Jowar Roti Mix","500gms",85],[475,"Millet Idli Rawa","500gms",160],[476,"HAR JOWAR SOUP MIX","100g",95]],
+"Safe Harvest": [[477,"Sona Masuri Raw Rice 12 Months","1 kg",125],[478,"Puffed Rice","500g",112],[479,"White Poha","500g",79],[480,"Jaggery Powder","500g",88],[481,"Khandsari Sugar","1 kg",149],[482,"Khandsari Sugar","500g",80],[483,"Safe Wild Forest Honey","250g",255],[484,"Sona Masuri Unpolished Brown Rice","1kg",125],[485,"Sona Masuri Unpolished Brown Rice","5 kg",590],[486,"Bengal Gram","1 kg",199],[487,"Bengal Gram","500g",105],[488,"Chana Dal","1 kg",179],[489,"Chana Dal","500g",89],[490,"Roasted Chana Dal","500g",147],[491,"Groundnut","1kg",325],[492,"Groundnut","500g",169],[493,"Kabuli Chana (Big Size)","1 kg",325],[494,"Kabuli Chana (Big Size)","500g",180],[495,"Masoor Dal","1 kg",235],[496,"Masoor Dal","500g",119],[497,"Moth Bean","200g",45],[498,"Black masoor whole","500g",120],[499,"Moong Dal","1 kg",270],[500,"Moong Dal","500g",140],[501,"Mung Split","500g",140],[502,"Mung Whole","1 kg",239],[503,"Mung Whole","500g",122],[504,"Rajma Chitra","500g",143],[505,"Rajma Kashmiri","500g",143],[506,"Red Lobiya","200g",50],[507,"Red Lobiya","500g",115],[508,"Tur Dal","1 kg",340],[510,"Urad Black Whole","1kg",250],[511,"Urad Black Whole","500g",131],[512,"Urad Dal","1kg",295],[513,"Urad Dal","500g",160],[514,"Urad Gota","1kg",295],[515,"Urad Gota","500g",155],[516,"Urad Black Split","1 kg",265],[517,"Urad Black Split","500g",140],[518,"Pancharatna Dal","1 kg",242],[519,"Pancharatna Dal","500g",128],[520,"Black Pepper","100g",210],[521,"Coriander Seeds","200g",95],[522,"Pesticide-Free Bay Leaf","30g",35],[523,"Pesticide-Free Fennel","100g",110],[524,"Pesticide-Free White Sesame","200g",135],[525,"Jeera","100g",120],[526,"Jeera","200g",240],[527,"Mustard (big)","100g",45],[528,"Mustard (small)","200g",69],[529,"Pesticide-Free Cloves","30g",95],[530,"Pesticide-Free Cloves","50g",185],[531,"Pesticide-Free Ajwain","100g",90],[532,"Pesticide-Free Fenugreek","200g",75],[533,"Pesticide-Free Black Cardamom","30g",156],[534,"Red Chilli Long (Teja)","200g",189],[535,"Red Chilli Long","200g",160]],
+"Gou Ganga": [[536,"Mosquito Coil Small","10 Coils",40],[537,"Compost","1 Kg",30],[538,"Dant Manjan","50 gms",70],[539,"Floor Cleaner","1 Ltr",110],[540,"Floor Cleaner","5 Ltr",380],[541,"Goudhooli Mosquito Agarbatti","10 Nos",15],[542,"Neem Tulsi Soap","100 gms",70],[543,"Nivedana Balm","10 gms",50],[544,"Sucharana Balm","10 gms",35],[545,"Surbhi sambrani stick","20 Nos",35],[546,"Surabhi Dhoop","1 Pack",20],[547,"Tulsi Ark","500 ml",120],[548,"Tulsi Ark","200 ml",55],[549,"Rose Water","100 ml",30],[550,"Kasturi Manjal Soap-75g","75g",60],[551,"Kayakalpam Soap-75g","75g",60],[552,"Rose Water Mist Spray-100ml","100ml",50],[553,"GOU MOSQUITO VAPOURISER","35ml",80],[554,"GOU MOSQUITO COMBO","35ml",120],[555,"Prarthana Dhoop","20nos",35],[556,"GOU NIRMALAGANGA","70g",40],[557,"Dentone Tooth Powder","100 gms",100],[558,"Kumkumadi Lepam","25 gms",205],[559,"Brahmi Power Memory Booster","1 kg",850],[560,"Brahmi Power Memory Booster","500 gms",450],[561,"Brahmi Power Memory Booster","200 gms",200],[562,"Ashwagandha Tablets","60 N",200],[563,"Tulasi Tablets","60 N",150],[564,"Giloy Tablets","60 N",150],[565,"Kanthil (21 bottles*5gms)","1 box",72],[566,"Glory Face Pack","30 gms",71],[567,"Kumkumadi Thailam","30 ml",650],[568,"Maha Bhringraj Oil","100 ml",190],[569,"Maha Bhringraj Oil","200 ml",390],[570,"Manasa Mitra Vatakam","60 N",260],[571,"Shatavari Kalpa","250 gms",265],[572,"Shatawari Extract Tablets","60 N",150],[573,"Triphala Tablets","60 N",135],[574,"GULKAND","1KG",670],[575,"GULKAND","400G",315]],
+"Banjara's": [[578,"Aloe Vera Gel","100gms",100],[579,"Skin Care Powder Orange Peel","100 gms",80],[580,"Skin Care Powder Kasturi Turmeric","100 gms",100],[581,"Natural Henna","50 gms",30],[582,"Natural Henna","100g",60],[583,"Rose Water","60 ml",30],[584,"Rose Water","1 ltr",160],[585,"Rose Water","120 ml",52],[586,"Hibiscus Hair Care Powder","100 gms",130],[587,"Shikakai Hair Care Powder","100 gms",80],[588,"Amla Hair Care Powder","100 gms",80],[589,"Bhringraj Hair Care Powder","100 gms",80],[590,"Methi Hair Care Powder","100 gms",80],[591,"Brahmi Hair Care Powder","100 gms",60],[592,"Alovera Saffron Gel","100 gms",120],[593,"Alovera Cucumber Gel","100 gms",120],[594,"Sandal Face Powder","100 gms",50],[595,"Orange + MM Face Powder","100 gms",60],[596,"Multani Face Powder","100 gms",50],[597,"BAN MM+ORANGE FACE PACK","100 gms",149],[598,"BAN MM+PAPAYA FACE PACK-100G","100 gms",149],[599,"BAN MM+SANDAL FACEPACK-100G","100 gms",149],[600,"BAN MULTANI MITTI FACE PACK-100G","100 gms",149]],
+"Srilola": [[601,"ALMONDS DAILY-250G","250G",319],[602,"CORIANDER-100GM","100G",38],[603,"DESICCATED COCONUT POWDER-250G","250G",180],[605,"GREEN CARDAMOM-10G","10G",65],[606,"JEERA-100G","100G",65],[607,"KISHMISH-100G","100G",72],[608,"MUSTARD BIG-100G","100G",25],[609,"MUSTARD SMALL-100G","100G",29],[610,"PHOOL MAKHANA-50G","50G",125],[611,"POPPY SEEDS-50G","50G",128],[612,"RED CHILLI WHOLE-100G","100G",72],[613,"SALTED PISTA-100G","100G",176],[614,"SHAJEERA-10G","10G",26],[615,"TURMERIC POWDER-250G (LAKADONG)","250G",300],[616,"Kashmiri Chili 200G","200G",158],[617,"Ajwain 100gms","100G",62]],
+"Terra Green": [[618,"TER BASMATI BROWN RICE","1KG",340],[619,"TER BASMATI WHITE RICE","1KG",330],[620,"TER BLACK RICE - 1KG","1KG",449],[621,"TER SM BROWN RICE","1KG",150],[622,"TER BLACK PEPPER","100G",260],[623,"TER CHANA DAL","500G",170],[624,"TER CHILLI POW","100G",125],[625,"TER CINNAMON-50G","50G",150],[626,"TER CLOVES-50G","50G",210],[627,"TER CORIANDER WHOLE","100G",99],[628,"TER CORIANDER POW","100G",125],[629,"TER Cow Pea Red","500G",199],[630,"TER CUMIN","100G",130],[631,"TER FENUGREEK","100G",59],[632,"TER GRN MOONG","500G",199],[633,"TER SM HANDPOUNDED RICE","1KG",150],[634,"TER JAGGERY POW","500G",99],[635,"TER JAGGERY WH","500G",99],[636,"TER KABULI CHANA","500G",220],[637,"TER KISMIS","100G",119],[638,"TER MASOOR DAL","500G",160],[639,"TER MOONG DAL","500G",180],[640,"TER MOONG DAL","1KG",310],[641,"TER MUSTARD","100G",69],[642,"TER POHA","500G",119],[643,"TER RAW PEANUTS","500G",199],[644,"TER RAW PEANUTS","1KG",370],[645,"TER RED CHILLY WHOLE","100G",119],[646,"TER RED LOBIYA","500G",199],[647,"TER RED POHA","500G",119],[648,"TER RED RAJMA","500G",220],[649,"TER SM BROWN RICE (Pack 2)","1KG",150],[650,"TER SM HANDPOUNDED RICE (Pack 2)","1KG",150],[651,"TER SM HP RICE-5KG","5KG",699],[652,"TER SM WHITE RICE-5KG","5KG",699],[653,"TER SM BROWN RICE 5KG","5KG",699],[654,"TER TUR DAL","1KG",369],[655,"TER TUR DAL","500G",190],[656,"TER TURMERIC POW","100G",75],[657,"TER Urad Dal Black Split","500G",199],[658,"TER URAD DAL SPLIT","1KG",255],[660,"TER URAD DAL WH","500G",180],[661,"TER Urad Dal Whole Black","500G",199],[662,"TER URAD WHOLE","1KG",320]],
+"Pure&Sure": [[663,"PUR BROWN BASMATI","1KG",280],[664,"PUR BASMATHI WHITE","1KG",300],[665,"PUR BENGAL GRAM","500G",120],[666,"PUR BISIBELE BATH MASALA","100G",90],[667,"PUR BLACK PEPPER","100G",199],[668,"PUR BLACK PEPPER POW","100G",199],[669,"PUR BLK URAD SPLIT","500G",170],[670,"PUR BROWN BASMATI (Organic)","1KG",280],[671,"PUR BROWN RICE","1KG",145],[672,"PUR BROWN RICE","5KG",620],[673,"PUR BYADGI CHILLI WHOLE","100G",170],[674,"PUR CARDAMOM WHOLE","50G",400],[675,"PUR CASTOR OIL","500ML",260],[676,"PUR CASTOR OIL","250ML",160],[677,"PUR CHANA MASALA","100G",130],[678,"PUR CHANNA DAL","500G",120],[679,"PUR CHILLY POWDER","100G",210],[680,"PUR CHILLY WHOLE","200G",380],[681,"PUR CHOLEY MASALA","200G",100],[682,"PUR CINNAMON BARK","50G",65],[683,"PUR CINNAMON POWDER","50G",100],[684,"PUR COCONUT OIL","250ML",220],[685,"PUR COCONUT OIL","500ML",690],[686,"PUR COCONUT SUGAR","500G",380],[687,"PUR CORIANDER POWDER","100G",70],[688,"PUR CUMIN POWDER","100G",190],[689,"PUR CUMIN WHOLE","100G",180],[690,"PUR DESICCATED COCO","250G",250],[691,"PUR FENNEL SEEDS","100G",120],[692,"PUR FLAXSEEDS","150G",55],[693,"PUR GARAM MASALA","100G",150],[694,"PUR GREEN MOONG SP","500G",160],[695,"PUR GREEN MOONG WH","500G",145],[696,"Pur Green Peas Dried","500G",200],[697,"PUR GROUNDNUT","500G",185],[698,"PUR GUNTUR CHILLI WHOLE","100G",99],[699,"PUR HONEY","250G",185],[700,"PUR KABULI CHANNA","500G",200],[701,"PUR KIDNEY BEANS","500G",210],[702,"PUR MASOOR DAL","500G",145],[703,"PUR MOONG DAL","1KG",285],[704,"PUR MOONG DAL","500G",150],[705,"PUR MORINGA POWDER","150G",155],[706,"PUR MUSTARD OIL","1LTR",460],[707,"PUR MUSTARD OIL","500ML",253],[708,"PUR PALM SUGAR","500G",395],[709,"PUR PANCHARATNA DAL","500G",170],[710,"PUR PAVBHAJI MASALA","100G",130],[711,"PUR PULAV MASALA","100G",120],[712,"PUR RASAM POW","100G",130],[713,"PUR RAW JACKFRUIT FLOUR","500G",290],[715,"PUR RED RICE","1 KG",189],[716,"PUR ROASTED CHANA","500G",155],[717,"PUR SAFFRON","0.5G",275],[718,"PUR SAMBAR POW","100G",130],[719,"PUR SEMI POLISH RICE","5KG",610],[720,"PUR SEMI POL RICE","1KG",135],[721,"PUR SESAME OIL","1LTR",650],[722,"PUR SESAME OIL","500ML",357],[723,"PUR TOOR DAL","1KG",345],[724,"PUR TOOR DAL","500G",180],[725,"PUR TURMERIC POWDER","100G",50],[726,"PUR URAD DAL BLACK WH","500G",175],[727,"PUR URAD DAL SPLIT","500G",175],[728,"PUR URAD DAL WHOLE","500G",175],[729,"PUR VANGI POW","100G",110],[730,"PUR BASMATHI WHITE (Organic)","1KG",300],[731,"PUR WHITE BEATEN RICE","500G",90],[732,"PUR WHITE RICE","1KG",125],[733,"PUR WHITE RICE","5KG",595]],
+"Nourish You": [[774,"NOU PUMPKIN SEEDS","100G",189],[775,"NOU ROASTED PUMPKIN SEEDS","100G",159],[776,"NOU ROASTED SUNFLOWER SEEDS","100G",119],[777,"NOU ROASTED WATERMELON SEEDS","100G",219],[778,"NOU SUNFLOWER SEEDS","100G",99],[779,"NOU WATERMELON SEEDS","100G",199]],
+"True Elements": [[780,"TRU 5-IN-1 SUPER SEED","125G",140],[781,"TRU ANTIOXIDANT MIX","125G",140],[782,"TRU BERRIES MIX","30G",70],[783,"TRU BLUEBERRY","125G",470],[784,"TRU CRANBERRY WH","20G",28],[785,"TRU DAILY DOSE MIX","125G",235],[786,"TRU DRIED WHOLE CRANBERRIES","125G",235],[787,"TRU PROTEIN MIX","125G",130],[788,"TRU PUMPKIN RAW SEEDS","250G",196],[789,"TRU RAW SUNFLOWER SEED","150G",118],[790,"TRU ROASTED PUMPKIN","125G",187],[791,"TRU ROASTED SUNFLOWER","125G",140],[792,"TRU ROASTED WATERMELON","125G",140],[793,"TRU WATERMELON RAW SEEDS","125G",258]],
+"House of Life": [[794,"HOU ANTI DIABETIC TEA","100G",385],[795,"HOU CHAMOMILE TEA","10N",110],[796,"HOU HIBISCUS HERBAL TEA","100G",575],[797,"HOU HIBISCUS LEMONGRASS","100G",385],[798,"HOU KAHWA HERBAL TEA","100G",425],[799,"HOU MOROCCAN MINT TEA","10N",115],[800,"HOU SLIMMING HERBAL TEA","100G",385],[801,"HOU TULASI CHAMOMILE","100G",375],[802,"HOU TURMERIC SPICED TEA","100G",385],[803,"HOU THYRO CURE HERBAL TEA","100G",385]],
+"Rasa": [[804,"RAS CHAMOMILE CALM TEA","25N",279],[805,"RAS DAILY DETOX KAHWA","25N",249],[806,"RAS GREEN LEAN TEA","25N",199],[807,"RAS KASHAYA","10N",99],[808,"RAS KASHAYA","30N",279],[809,"RAS MINT TEA","25N",259],[810,"RAS TULASI THRIVE TEA","25N",199]],
+"Gita Bhawan": [[811,"GIT AMLA CANDY","300G",110],[812,"GIT AMRIT BALM","10G",33],[813,"GIT AMRIT BALM","20G",61],[814,"GIT ANARDANA","100G",66],[815,"GIT ARSHOGHNI","20G",140],[816,"GIT ARSHOGHNI VATI","10G",80],[817,"GIT BHRIN TAIL","100ML",165],[818,"GIT BHRIN TAIL","200ML",310],[819,"GIT BHRIN TAIL","490ML",718],[820,"GIT BRAHMI OIL","100ML",76],[821,"GIT BRAHMI OIL","200ML",134],[822,"GIT BRAHMI OIL","500ML",290],[823,"GIT BRAHMI VATI","20G",150],[824,"GIT CHATPATI AMLA CANDY","300G",125],[825,"GIT GOMUTRA","1LTR",200],[826,"GIT GOMUTRA","200ML",65],[827,"GIT GOMUTRA","500ML",115],[828,"GIT HERB SHMP","100ML",49],[829,"GIT HERB SHMP","200ML",90],[830,"GIT PANCHAGAVYA DHOOP CUP-12PCS","12PC",120],[831,"GIT PANCH SAKAAR","100G",90],[832,"GIT ROSE DHOOP","15N",17],[833,"GIT SANDAL DHOOP","15N",17],[834,"GIT SHILAJIT VATI","50G",375],[835,"GIT SHUDH SHILAJEET","50G",465],[836,"GIT TRIFAL VATI","50G",43],[837,"GIT TULSI ARK","200ML",61],[838,"GIT TULSI ARK","500ML",122]],
+"Pure Day": [[839,"1UP JASMINE BATTI-80N","80N",99],[840,"1UP ROSE&SAFFRON BATTI-80N","80N",99],[841,"1UP SAMBRANI BATTI-80N","80N",99],[842,"1UP SANDALWOOD BATTI-80N","80N",99],[843,"1UP RAJNIGANDHA DHOOP CONE","30N",140],[844,"1UP TEMPLE FLOWER CONES","30N",140]],
+"Vedamrutha Siri": [[845,"VED BARNYARD COOKIES","200g",129],[846,"VED FOXTAIL COOKIES","200g",129],[847,"VED KODO COOKIES","200g",129],[848,"VED LITTLE COOKIES","200g",129],[849,"VED RAGI COOKIES","200g",129],[850,"VED MM FLAXSEED COOKIES-200G","200g",129],[851,"VED PEARL+WATERMELON COOKIES-200G","200g",129]],
+"Yathiraj": [[852,"YAT BATH POWDER","500G",240],[853,"YAT DISHWASH POWDER","250G",150],[854,"YAT FACE CLEANSER","100G",130],[855,"YAT HAIR GROWTH MASK","100g",130],[856,"YAT SHAMPOO POWDER","250g",200],[857,"YAT SUNBREWED HAIR OIL","250ml",360]],
+"Gokhale": [[858,"GOK DISHWASH GEL","1Ltr",250],[859,"GOK DISHWASH GEL","500ml",140],[881,"GOK DISHWASH GEL","5LTR",1250],[860,"GOK ECOGAURD LIQUID","250ml",125],[861,"GOK FC 1LTR + WC 500ML COMBO","combo",240],[862,"GOK FLOOR CLEANER (LAVENDER)","500ml",115],[879,"GOK FLOOR CLEANER (LAVENDER)","5LTR",1200],[863,"GOK FLOOR CLEANER (LIME)","500ml",115],[878,"GOK FLOOR CLEANER (LIME)","5LTR",1200],[864,"GOK FRUIT & VEG. WASH","200ml",115],[865,"GOK GLASS CLEANER","500ml",175],[866,"GOK GOLD WASH","250ml",150],[867,"GOK KITCHEN CLEANER","500ml",175],[868,"GOK LAUNDRY LIQUID","1Ltr",250],[869,"GOK LAUNDRY LIQUID","500ml",140],[880,"GOK LAUNDRY LIQUID","5LTR",1250],[870,"GOK LIQUID SOAP (ALOE VERA)","200ml",95],[871,"GOK LIQUID SOAP (ORANGE)","200ml",95],[872,"GOK REETA SHIKAKAI CLEANSER","200ml",135],[873,"GOK SHINING GEL","200ml",150],[874,"GOK UBTAN LIQUID SOAP","200ml",135],[877,"GOK UBTAN LIQUID SOAP","500ML",225],[875,"GOK WASHROOM CLEANER","500ml",125],[876,"GOK WC 500ml + FC 500ml + Free Shining Gel-100ml","combo",215]],
+"Gau Sannidhi": [[882,"GS ADILAXMI DEEPAM OIL-700ML","700ML",210],[883,"GS ASTHAGANDHAM POW-50G","50G",50],[884,"GS AVANTIKA BATTI-75G","75G",60],[885,"GS CAMPHOR (PACHHA)-50G","50G",150],[886,"GS FLOOR CLEANER-500ML","500ML",115],[887,"GS HAVAN TIKKI-175G","175G",60],[888,"GS KASHI BATTI-75G","75G",60],[889,"GS KUM KUM POWDER-50G","50G",30],[890,"GS PHENYL-1LTR","1LTR",95],[891,"GS SANDAL BATTI-75G","75G",60],[892,"GS TULASI BATTI-75G","75G",60],[893,"GS TURMERIC POWDER-50G","50G",25]]
+};
+
+
+const exactTeluguMap = {
+"rock salt powder": "సైంధవ లవణం పొడి", "rock salt granules": "సైంధవ లవణం రవ్వ", "ter rock salt": "సైంధవ లవణం",
+"trifala churn": "త్రిఫల చూర్ణం", "triphala churna": "త్రిఫల చూర్ణం",
+"gomutra ark": "గోమూత్ర అర్కం", "gau ark distilled": "గోమూత్ర అర్కం",
+"herbal gomutra floor cleaner": "హెర్బల్ గోమూత్ర ఫ్లోర్ క్లీనర్",
+"desi cow ghee": "దేశీ ఆవు నెయ్యి", "desi cow ghee (glass bottle)": "దేశీ ఆవు నెయ్యి (గాజు సీసా)",
+"a2 bilona cow ghee": "A2 బిలోనా ఆవు నెయ్యి", "a2 gir cow ghee": "A2 గిర్ ఆవు నెయ్యి",
+"safflower oil (karadi / kusuma nune)": "కుసుమ నూనె (గానుగ నూనె)",
+"oh natural brown sugar": "సహజ బ్రౌన్ షుగర్",
+"groundnut oil": "పల్లీ నూనె (వేరుశనగ నూనె)", "black sesame oil": "నల్ల నువ్వుల నూనె",
+"white sesame oil": "తెల్ల నువ్వుల నూనె", "coconut oil": "కొబ్బరి నూనె",
+"virgin coconut oil": "వర్జిన్ కొబ్బరి నూనె", "mustard oil (black mustard)": "నల్ల ఆవాల నూనె",
+"aishwarya deepam oil": "ఐశ్వర్య దీపం నూనె", "punya deepam oil": "పుణ్య దీపం నూనె",
+"barnyard millets (oodalu)": "ఊదలు (సిరిధాన్యం)", "foxtail millets (korralu)": "కొర్రలు (సిరిధాన్యం)",
+"kodo millet (arikelu)": "అరికెలు (సిరిధాన్యం)", "little millet (samalu)": "సామలు (సిరిధాన్యం)",
+"browntop millet (andu korralu)": "అండు కొర్రలు (సిరిధాన్యం)", "finger millet (ragi)": "రాగులు",
+"jowar millet (sorghum)": "జొన్నలు", "pearl millet (bajara)": "సజ్జలు", "aro proso millet": "వరిగలు",
+"forest honey": "అడవి తేనె", "safe wild forest honey": "అడవి తేనె", "pur honey": "స్వచ్ఛమైన తేనె",
+"sona masuri unpolished brown rice": "సోనా మసూరి ముడి బియ్యం", "sona masuri raw rice 12 months": "సోనా మసూరి పాత బియ్యం",
+"ter basmati brown rice": "బాస్మతి ముడి బియ్యం", "ter basmati white rice": "బాస్మతి బియ్యం",
+"tur dal": "కందిపప్పు", "pur toor dal": "కందిపప్పు", "ter tur dal": "కందిపప్పు",
+"moong dal": "పెసరపప్పు", "pur moong dal": "పెసరపప్పు", "ter moong dal": "పెసరపప్పు",
+"chana dal": "శనగపప్పు", "pur channa dal": "శనగపప్పు", "ter chana dal": "శనగపప్పు",
+"urad dal": "మినప్పప్పు", "pur urad dal split": "మినప్పప్పు", "ter urad dal split": "మినప్పప్పు",
+"masoor dal": "ఎర్ర కందిపప్పు", "groundnut": "పల్లీలు",
+"jaggery powder": "బెల్లం పొడి", "ter jaggery pow": "బెల్లం పొడి",
+"pur turmeric powder": "పసుపు పొడి", "ter turmeric pow": "పసుపు పొడి",
+"pur chilly powder": "మిరప పొడి", "ter chilli pow": "మిరప పొడి",
+"jeera": "జీలకర్ర", "ter cumin": "జీలకర్ర", "pur cumin powder": "జీలకర్ర పొడి",
+"mustard (big)": "ఆవాలు", "ter mustard": "ఆవాలు",
+"ter fenugreek": "మెంతులు", "pesticide-free fenugreek": "మెంతులు",
+"pur coriander powder": "ధనియాల పొడి", "ter coriander pow": "ధనియాల పొడి", "coriander seeds": "ధనియాలు",
+"black pepper": "మిరియాలు", "pur black pepper": "మిరియాలు",
+"1up jasmine batti-80n": "జాస్మిన్ అగరబత్తీలు", "1up rajnigandha dhoop cone": "రజనీగంధ ధూప్ కోన్స్",
+"1up rose&saffron batti-80n": "రోజ్ & కుంకుమపువ్వు అగరబత్తీలు", "1up sambrani batti-80n": "సాంబ్రాణి అగరబత్తీలు",
+"1up sandalwood batti-80n": "చందనం అగరబత్తీలు"
+};
+
+
+function getTeluguName(en) {
+const k = en.trim().toLowerCase();
+if (exactTeluguMap[k]) return exactTeluguMap[k];
+if (k.includes("hand wash") || k.includes("handwash") || k.includes("liquid soap")) return "హెర్బల్ హ్యాండ్ వాష్";
+if (k.includes("soap")) return "సహజ స్నానపు సబ్బు";
+if (k.includes("agarbatti") || k.includes("agarbathi") || k.includes("batti")) return "సహజ అగరబత్తీలు";
+if (k.includes("dhoop cone") || k.includes("cone")) return "ధూప్ కోన్స్";
+if (k.includes("dhoop") || k.includes("sambrani")) return "సాంబ్రాణి / ధూప్";
+if (k.includes("camphor")) return "స్వచ్ఛమైన కర్పూరం";
+if (k.includes("idly rawa") || k.includes("idli rawa") || k.includes("rice rawa")) return "బియ్యం / ఇడ్లీ రవ్వ";
+if (k.includes("upma rawa") || k.includes("upma rava") || k.includes("upma rama") || k.includes("daliya") || k.includes("rawa") || k.includes("rava")) return "మిల్లెట్ / గోధుమ రవ్వ";
+if (k.includes("ragi")) return "రాగి ఉత్పత్తి";
+if (k.includes("jowar")) return "జొన్న ఉత్పత్తి";
+if (k.includes("millet")) return "సిరిధాన్యాల ఉత్పత్తి";
+if (k.includes("seed") || k.includes("makhana")) return "పోషక గింజలు / మఖానా";
+if (k.includes("honey")) return "స్వచ్ఛమైన తేనె";
+if (k.includes("ghee") || k.includes("ghrit")) return "దేశీ ఆవు నెయ్యి";
+if (k.includes("oil") || k.includes("tail")) return "గానుగ నూనె";
+if (k.includes("juice") || k.includes("ark") || k.includes("squash")) return "ఆయుర్వేద రసం / అర్కం";
+if (k.includes("tablet") || k.includes("vati") || k.includes("capsule")) return "ఆయుర్వేద మాత్రలు";
+return "స్వచ్ఛమైన సహజ ఉత్పత్తి";
+}
+
+
+const sortedBrandNames = Object.keys(rawCatalog).sort((a, b) => a.localeCompare(b));
+const products = [];
+
+
+sortedBrandNames.forEach(brand => {
+rawCatalog[brand].forEach(([id, name, qty, price]) => {
+const teluguName = getTeluguName(name);
+const unitWeightKg = parseWeightInKg(qty);
+products.push({
+id,
+name: name.trim(),
+teluguName,
+brand,
+qty: qty.trim(),
+price,
+unitWeightKg
+});
+});
+});
+
+
+const nityavasaraluQuickList = [
+{ id: "N_ALL", te: "అన్ని నిత్యావసరాలు", match: "" },
+{ id: "N_GHEE", te: "దేశీ ఆవు నెయ్యి", match: "ghee|ghrit" },
+{ id: "N_OILS", te: "వంట నూనెలు (Oils)", match: "safflower|groundnut oil|sesame oil|coconut oil|mustard oil" },
+{ id: "N_RICE", te: "బియ్యం (Rice)", match: "rice|basmati|basmathi" },
+{ id: "N_MILLETS", te: "సిరిధాన్యాలు (Millets)", match: "foxtail|kodo|little millet|barnyard|browntop|ragi|jowar|bajra|proso" },
+{ id: "N_DALS", te: "పప్పులు & పల్లీలు", match: "dal|moong|mung|urad|chana|channa|groundnut|peanuts|gram" },
+{ id: "N_SPICES", te: "పసుపు, కారం & పోపులు", match: "turmeric|chilli|chilly|chili|jeera|cumin|mustard|fenugreek|coriander|pepper" },
+{ id: "N_SALT_SWEET", te: "ఉప్పు, బెల్లం & తేనె", match: "rock salt|jaggery|brown sugar|khandsari|palm sugar|coconut sugar|pur honey|forest honey|safe wild forest honey" },
+{ id: "N_SOAPS_CLEAN", te: "సబ్బులు & క్లీనర్లు", match: "soap|shampoo|floor cleaner|dish wash|dishwash|hand wash|liquid soap|toilet cleaner" },
+{ id: "N_POOJA", te: "పూజ సామాగ్రి", match: "agarbathi|agarbatti|batti|dhoop|sambrani|camphor|wick|deepam" }
+];
+
+
+const sarukuluCategories = [
+{ id: "ALL", te: "అన్ని విభాగాలు (All)", icon: "fa-border-all", match: "" },
+{ id: "BIYYAM", te: "బియ్యం (Biyyam)", icon: "fa-bowl-rice", match: "rice|basmati|basmathi" },
+{ id: "BIYYAM_RAVVA", te: "బియ్యం రవ్వ (Biyyam Ravva)", icon: "fa-wheat-awn-circle-exclamation", match: "idly rawa|idli rawa|rice rawa" },
+{ id: "MILLETS", te: "మిల్లెట్స్ (Millets)", icon: "fa-wheat-awn", match: "foxtail|kodo|little millet|barnyard|browntop|ragi|jowar|bajra|proso|millet" },
+{ id: "MILLETS_RAVVA", te: "మిల్లెట్స్ రవ్వ (Millets Ravva)", icon: "fa-mortar-pestle", match: "upma rawa|upma rava|upma rama|bajra rawa|jowar rawa|makkai rawa|daliya" },
+{ id: "FLOURS_POHA", te: "పిండి, గోధుమ రవ్వ & అటుకులు", icon: "fa-bread-slice", match: "flour|poha|beaten rice|wheat rawa|flakes|noodles|murmura" },
+{ id: "GHEE", te: "దేశీ ఆవు నెయ్యి & వెన్న", icon: "fa-jar", match: "ghee|ghrit" },
+{ id: "OILS", te: "వంట & దీపం నూనెలు", icon: "fa-bottle-droplet", match: "safflower|groundnut oil|sesame oil|coconut oil|mustard oil|castor|deepam|neem oil" },
+{ id: "DALS", te: "పప్పు దినుసులు & పల్లీలు", icon: "fa-seedling", match: "dal|moong|mung|urad|chana|channa|groundnut|peanuts|rajma|kidney beans|lobiya|gram|peas" },
+{ id: "SPICES_PODIS", te: "పసుపు, కారం, పోపులు & పొడులు", icon: "fa-pepper-hot", match: "turmeric|chilli|chilly|chili|jeera|cumin|shajeera|mustard|fenugreek|coriander|pepper|cardamom|clove|cinnamon|dalchini|garam|masala|ajwain|fennel|poppy|sonti|ginger powder|spice powder|pickle" },
+{ id: "SWEET_SALT", te: "సైంధవ లవణం, బెల్లం & తేనె", icon: "fa-cubes-stacked", match: "rock salt|jaggery|brown sugar|khandsari|palm sugar|coconut sugar|mishri|kalakanda|pur honey|forest honey|safe wild forest honey|gulkand" },
+{ id: "AGARBATTILU", te: "అగరబత్తీలు (Agarbattilu)", icon: "fa-fire-flame-curved", match: "agarbathi|agarbatti|batti" },
+{ id: "DHOOP_CONES", te: "ధూప్ కోన్స్ & సాంబ్రాణి", icon: "fa-cloud", match: "dhoop|sambrani|cone" },
+{ id: "POOJA_OTHER", te: "కర్పూరం, వత్తులు & పూజ", icon: "fa-om", match: "camphor|wick|vasthram|chandan|kumkum|kum kum|ashtagandha|hawan|havan|attar|cow dung" },
+{ id: "HAND_WASH", te: "హ్యాండ్ వాష్ (Hand Wash)", icon: "fa-hands-bubbles", match: "hand wash|liquid soap" },
+{ id: "CLEANERS", te: "ఫ్లోర్ & డిష్ క్లీనర్లు", icon: "fa-spray-can-sparkles", match: "floor cleaner|dish wash|dishwash|toilet cleaner|washroom cleaner|phenyl|glass cleaner|laundry|kitchen cleaner|veg. wash|shining gel|oxyjal|fc 1ltr|wc 500ml" },
+{ id: "SOAPS_CARE", te: "సబ్బులు, షాంపూ & సున్నిపిండి", icon: "fa-pump-soap", match: "soap|shampoo|ubtan|bath powder|manjan|tooth|multani|aloe|alovera|rose water|hair oil|bhringraj|brahmi oil|balm|gel|face|henna|kajal|loofa" },
+{ id: "SEEDS_AYUR", te: "పోషక గింజలు & ఆయుర్వేదం", icon: "fa-leaf", match: "seed|makhana|amla|moringa|spirulina|trifala|triphala|ashwagandha|aswaganda|shatavari|satawari|giloy|ark|juice|squash|tablet|vati|capsule|churn|chawanprash|kashaya|tea|chikki|laddu|cookies" },
+{ id: "BOOKS", te: "ఆరోగ్య & వ్యవసాయ పుస్తకాలు", icon: "fa-book-open", match: "book" }
+];
+
+
+let selectedSarukuluId = "ALL";
+let selectedSarukuMatch = "";
+let selectedBrand = "ALL";
+
+
+function matchesSarukuRule(productName, matchStr, catId) {
+if (!matchStr) return true;
+const n = productName.toLowerCase();
+if ((catId === "BIYYAM" || catId === "N_RICE") && (n.includes("rawa") || n.includes("ravva") || n.includes("noodles") || n.includes("puffed") || n.includes("beaten"))) return false;
+if ((catId === "MILLETS" || catId === "N_MILLETS") && (n.includes("rawa") || n.includes("rava") || n.includes("rama") || n.includes("noodles") || n.includes("cookies") || n.includes("flakes") || n.includes("chikki") || n.includes("laddu") || n.includes("papad") || n.includes("murmura") || n.includes("dosa") || n.includes("upma") || n.includes("khichdi") || n.includes("book"))) return false;
+if ((catId === "SWEET_SALT" || catId === "N_SALT_SWEET") && (n.includes("murabba") || n.includes("amla honey"))) return false;
+if (catId === "HAND_WASH" && !n.includes("hand wash") && !n.includes("liquid soap")) return false;
+return matchStr.split("|").some(k => n.includes(k));
+}
+
+
+function selectSarukuluCategory(id, matchStr, labelTe) {
+selectedSarukuluId = id;
+selectedSarukuMatch = matchStr;
+selectedBrand = "ALL";
+currentPage = 1;
+document.getElementById("selected-saruku-label").innerText = labelTe;
+renderNityavasaraluPills();
+renderSarukuluControls();
+renderBrandControls();
+filterProducts();
+}
+
+
+function renderNityavasaraluPills() {
+document.getElementById("nityavasaralu-pills").innerHTML = nityavasaraluQuickList.map(c => {
+const count = c.id === "N_ALL"
+? products.length
+: products.filter(p => matchesSarukuRule(p.name, c.match, c.id)).length;
+const active = selectedSarukuluId === c.id;
+return `
+<button type="button" onclick="selectSarukuluCategory('c.id','{c.match}', '${c.te.replace(/'/g, "\\'")}')"
+class="px-2.5 py-1.5 rounded-full text-[11px] font-bold border flex items-center justify-between gap-1 transition cursor-pointer ${active ? 'bg-[#14532d] text-white border-[#14532d] shadow-2xs' : 'bg-[#f7f3eb] text-[#14532d] border-[#d6ccb8] hover:border-[#14532d]'}">
+<span class="truncate">${c.te}</span>
+<span class="text-[10px] px-1.5 py-0.2 rounded-full active?'bg-[#e5a93c]text-[#14532d]':'bg-whitetext-slate-600'font-extraboldshrink-0">{count}</span>
+</button>
+`;
+}).join("");
+}
+
+
+function renderSarukuluControls() {
+document.getElementById("sarukulu-pills").innerHTML = sarukuluCategories.map(c => {
+const count = c.id === "ALL"
+? products.length
+: products.filter(p => matchesSarukuRule(p.name, c.match, c.id)).length;
+const active = selectedSarukuluId === c.id;
+return `
+<button type="button" onclick="selectSarukuluCategory('c.id','{c.match}', '${c.te.replace(/'/g, "\\'")}')"
+class="px-3 py-1.5 rounded-full text-[11px] font-bold border flex items-center justify-between gap-1.5 transition cursor-pointer ${active ? 'bg-[#14532d] text-white border-[#14532d] shadow-2xs' : 'bg-[#f7f3eb] text-[#14532d] border-[#d6ccb8] hover:border-[#14532d]'}">
+<span class="truncate flex items-center gap-1.5"><i class="fa-solid ${c.icon} active?'text-[#e5a93c]':'text-[#c88622]'"></i>{c.te}</span>
+<span class="text-[10px] px-1.5 py-0.2 rounded-full active?'bg-[#e5a93c]text-[#14532d]':'bg-whitetext-slate-600'font-extraboldshrink-0">{count}</span>
+</button>
+`;
+}).join("");
+}
+
+
+function renderBrandControls() {
+const matchingItems = (selectedSarukuluId === "ALL" || selectedSarukuluId === "N_ALL")
+? products
+: products.filter(p => matchesSarukuRule(p.name, selectedSarukuMatch, selectedSarukuluId));
+
+
+const availableBrands = sortedBrandNames.filter(b => matchingItems.some(p => p.brand === b));
+
+
+const titleEl = document.getElementById("brands-section-title");
+titleEl.innerText = (selectedSarukuluId === "ALL" || selectedSarukuluId === "N_ALL")
+? `అన్ని బ్రాండ్ల జాబితా (All ${availableBrands.length} Brands)`
+: `"document.getElementById("selected-saruku-label").innerText"లభించేబ్రాండ్లు({availableBrands.length} Brands)`;
+
+
+document.getElementById("brand-count-badge").innerText = `${availableBrands.length} Brands • ${matchingItems.length} Items`;
+
+
+const pillList = ["ALL", ...availableBrands];
+document.getElementById("brand-pills").innerHTML = pillList.map(b => {
+const count = b === "ALL"
+? matchingItems.length
+: matchingItems.filter(p => p.brand === b).length;
+const active = selectedBrand === b;
+return `
+<button type="button" onclick="selectedBrand='${b.replace(/'/g, "\\'")}';currentPage=1;renderBrandControls();filterProducts()"
+class="px-2.5 py-1.5 rounded-full text-[11px] font-bold border flex items-center justify-between gap-1 transition cursor-pointer ${active ? 'bg-[#14532d] text-white border-[#14532d] shadow-2xs' : 'bg-[#f7f3eb] text-[#14532d] border-[#d6ccb8] hover:border-[#14532d]'}">
+<span class="truncate">${b === "ALL" ? "All Matching Brands" : b}</span>
+<span class="text-[10px] px-1.5 py-0.2 rounded-full active?'bg-[#e5a93c]text-[#14532d]':'bg-whitetext-slate-600'font-extrabold">{count}</span>
+</button>
+`;
+}).join("");
+}
+
+
+// ==================== FAMILY MONTHLY GROCERY PLANNER WITH DROP-DOWN SELECTORS IN EVERY BOX ====================
+let latestFamilySuggestions = [], manualFamilyExtras = [];
+let selectedFamilyVariantBySlot = {};
+
+
+function populateManualFamilyDropdown() {
+const select = document.getElementById("manual-family-item-select");
+select.innerHTML = products.map(p => `<option value="p.id">{p.name} (p.brand)[{p.qty}] — ₹${p.price}</option>`).join("");
+}
+
+
+function addManualItemToFamilyList() {
+const prodId = Number(document.getElementById("manual-family-item-select").value);
+const qtyVal = Math.max(1, parseInt(document.getElementById("manual-family-item-qty").value, 10) || 1);
+const prod = products.find(p => p.id === prodId);
+if (!prod) return;
+const slotKey = `manual_${prodId}`;
+const ex = manualFamilyExtras.find(i => i.slotKey === slotKey);
+if (ex) {
+ex.count += qtyVal;
+ex.qtyText = `ex.countpkts({prod.qty})`;
+} else {
+manualFamilyExtras.push({
+slotKey,
+label: prod.name,
+qtyText: `qtyValpkts({prod.qty})`,
+defaultProductId: prod.id,
+variants: [prod],
+count: qtyVal,
+isManual: true
+});
+}
+calculateFamilyEssentials();
+}
+
+
+function removeManualFamilyItem(slotKey) {
+manualFamilyExtras = manualFamilyExtras.filter(i => i.slotKey !== slotKey);
+delete selectedFamilyVariantBySlot[slotKey];
+calculateFamilyEssentials();
+}
+
+
+function changeFamilySlotVariant(slotKey, newProdId) {
+selectedFamilyVariantBySlot[slotKey] = Number(newProdId);
+calculateFamilyEssentials();
+}
+
+
+function calculateFamilyEssentials() {
+const mC = +document.getElementById("m-child").value||0, mT = +document.getElementById("m-teen").value||0, mA = +document.getElementById("m-adult").value||0, mS = +document.getElementById("m-senior").value||0;
+const fC = +document.getElementById("f-child").value||0, fT = +document.getElementById("f-teen").value||0, fA = +document.getElementById("f-adult").value||0, fS = +document.getElementById("f-senior").value||0;
+const totalM = mC+mT+mA+mS, totalF = fC+fT+fA+fS, total = totalM+totalF;
+
+
+document.getElementById("total-males-badge").innerText = `మొత్తం: ${totalM}`;
+document.getElementById("total-females-badge").innerText = `మొత్తం: ${totalF}`;
+document.getElementById("family-summary-head").innerText = `totalసభ్యులు({totalM} మగ, ${totalF} ఆడ)`;
+
+
+const foodUnits = (mC+fC)*0.45 + mT*0.95 + fT*0.85 + mA*1.1 + fA*0.9 + (mS+fS)*0.75;
+const spiceUnits = (mC+fC)*0.25 + (mT+fT)*0.85 + (mA+fA)*1.0 + (mS+fS)*0.65;
+
+
+const familySlotBlueprints = total > 0 ? [
+{ slotKey: "fam_rice", label: "బియ్యం (Rice)", qtyText: `${Math.max(1, Math.round(foodUnits*4.5))} kg అంచనా`, defaultProductId: 484, match: "rice|basmati|basmathi", catId: "BIYYAM", count: Math.max(1, Math.round(foodUnits*4.5)) },
+{ slotKey: "fam_millets", label: "సిరిధాన్యాలు (Millets)", qtyText: `${Math.max(1, Math.round(foodUnits*1.5))} kg అంచనా`, defaultProductId: 205, match: "foxtail|kodo|little millet|barnyard|browntop|finger millet|jowar millet|pearl millet|proso", catId: "MILLETS", count: Math.max(1, Math.round(foodUnits*1.5)) },
+{ slotKey: "fam_oil", label: "వంట నూనె (Cooking Oil)", qtyText: `${Math.max(1, Math.round(foodUnits*0.9))} Ltr అంచనా`, defaultProductId: 17, match: "safflower|groundnut oil|sesame oil|coconut oil|mustard oil", catId: "OILS", count: Math.max(1, Math.round(foodUnits*0.9)) },
+{ slotKey: "fam_ghee", label: "దేశీ ఆవు నెయ్యి (Ghee)", qtyText: `${Math.max(1, Math.ceil(foodUnits*0.6))} ప్యాక్ అంచనా`, defaultProductId: 16, match: "ghee|ghrit", catId: "GHEE", count: Math.max(1, Math.ceil(foodUnits*0.6)) },
+{ slotKey: "fam_turdal", label: "కందిపప్పు (Tur Dal)", qtyText: `${Math.max(1, Math.round(foodUnits*0.75))} kg అంచనా`, defaultProductId: 508, match: "tur dal|toor dal", catId: "DALS", count: Math.max(1, Math.round(foodUnits*0.75)) },
+{ slotKey: "fam_moongdal", label: "పెసరపప్పు (Moong Dal)", qtyText: `${Math.max(1, Math.round(foodUnits*0.45))} kg అంచనా`, defaultProductId: 499, match: "moong|mung", catId: "DALS", count: Math.max(1, Math.round(foodUnits*0.45)) },
+{ slotKey: "fam_uraddal", label: "మినప్పప్పు (Urad Dal)", qtyText: `${Math.max(1, Math.round(foodUnits*0.45))} kg అంచనా`, defaultProductId: 512, match: "urad", catId: "DALS", count: Math.max(1, Math.round(foodUnits*0.45)) },
+{ slotKey: "fam_chanadal", label: "శనగపప్పు & పల్లీలు", qtyText: `${Math.max(1, Math.round(foodUnits*0.45))} kg అంచనా`, defaultProductId: 488, match: "chana|channa|groundnut|peanuts", catId: "DALS", count: Math.max(1, Math.round(foodUnits*0.45)) },
+{ slotKey: "fam_turmeric", label: "పసుపు పొడి (Turmeric)", qtyText: `${Math.max(1, Math.ceil(foodUnits*0.6))*100} gms అంచనా`, defaultProductId: 725, match: "turmeric", catId: "SPICES_PODIS", count: Math.max(1, Math.ceil(foodUnits*0.6)) },
+{ slotKey: "fam_chilli", label: "మిరప పొడి (Red Chilli)", qtyText: `${Math.max(1, Math.ceil(spiceUnits*1.6))*100} gms అంచనా`, defaultProductId: 679, match: "chilly|chilli|chili", catId: "SPICES_PODIS", count: Math.max(1, Math.ceil(spiceUnits*1.6)) },
+{ slotKey: "fam_jeera", label: "జీలకర్ర (Jeera)", qtyText: `${Math.max(1, Math.ceil(foodUnits*0.65))*100} gms అంచనా`, defaultProductId: 525, match: "jeera|cumin", catId: "SPICES_PODIS", count: Math.max(1, Math.ceil(foodUnits*0.65)) },
+{ slotKey: "fam_mustard", label: "ఆవాలు (Mustard)", qtyText: `${Math.max(1, Math.ceil(foodUnits*0.55))*100} gms అంచనా`, defaultProductId: 527, match: "mustard (big)|mustard (small)|mustard big|mustard small|ter mustard", catId: "SPICES_PODIS", count: Math.max(1, Math.ceil(foodUnits*0.55)) },
+{ slotKey: "fam_fenugreek", label: "మెంతులు (Fenugreek)", qtyText: `${Math.max(1, Math.ceil(foodUnits*0.35))*100} gms అంచనా`, defaultProductId: 631, match: "fenugreek|methi", catId: "SPICES_PODIS", count: Math.max(1, Math.ceil(foodUnits*0.35)) },
+{ slotKey: "fam_coriander", label: "ధనియాల పొడి & గింజలు", qtyText: `${Math.max(1, Math.ceil(foodUnits*0.8))*100} gms అంచనా`, defaultProductId: 687, match: "coriander", catId: "SPICES_PODIS", count: Math.max(1, Math.ceil(foodUnits*0.8)) },
+{ slotKey: "fam_pepper", label: "మిరియాలు (Black Pepper)", qtyText: `${Math.max(1, Math.ceil(foodUnits*0.25))*100} gms అంచనా`, defaultProductId: 520, match: "pepper", catId: "SPICES_PODIS", count: Math.max(1, Math.ceil(foodUnits*0.25)) },
+{ slotKey: "fam_salt", label: "సైంధవ లవణం (Rock Salt)", qtyText: `${Math.max(1, Math.ceil(total*0.25))} kg అంచనా`, defaultProductId: 1, match: "rock salt", catId: "SWEET_SALT", count: Math.max(1, Math.ceil(total*0.25)) },
+{ slotKey: "fam_jaggery", label: "బెల్లం & తేనె (Jaggery/Honey)", qtyText: `${Math.max(1, Math.ceil(foodUnits*0.8))*500} gms అంచనా`, defaultProductId: 480, match: "jaggery|brown sugar|khandsari|pur honey|forest honey|safe wild forest honey", catId: "SWEET_SALT", count: Math.max(1, Math.ceil(foodUnits*0.8)) }
+] : [];
+
+
+const autoSlots = familySlotBlueprints.map(b => {
+const variants = products.filter(p => matchesSarukuRule(p.name, b.match, b.catId));
+const chosenId = selectedFamilyVariantBySlot[b.slotKey] || b.defaultProductId;
+const activeProd = variants.find(v => v.id === chosenId) || variants[0];
+return {
+...b,
+variants,
+productId: activeProd ? activeProd.id : b.defaultProductId
+};
+});
+
+
+latestFamilySuggestions = [...manualFamilyExtras.map(m => ({ ...m, productId: m.defaultProductId })), ...autoSlots];
+
+
+document.getElementById("family-essentials-grid").innerHTML = latestFamilySuggestions.map(r => {
+const activeProd = products.find(x => x.id === r.productId) || r.variants[0];
+return `
+<div class="p-2.5 rounded-2xl border ${r.isManual ? 'bg-amber-50 border-amber-300' : 'bg-white border-[#e2d9c8]'} flex flex-col justify-between gap-1.5 text-[11px] shadow-2xs">
+<div>
+<div class="flex items-center justify-between gap-1">
+<span class="font-extrabold text-[#163020] truncate">${r.label}</span>
+<span class="text-[10px] text-[#14532d] font-extrabold bg-emerald-50 px-1.5 py-0.2 rounded shrink-0">${r.qtyText}</span>
+</div>
+<select onchange="changeFamilySlotVariant('${r.slotKey}', this.value)"
+class="mt-1.5 w-full text-[11px] font-bold bg-[#f7f3eb] border border-[#cbbba0] rounded-lg px-2 py-1 text-[#163020] cursor-pointer focus:outline-none focus:border-[#14532d]">
+${r.variants.map(vr => `<option value="${vr.id}" vr.id===activeProd.id?'selected':''>{vr.name} (vr.brand)[{vr.qty}] — ₹${vr.price}</option>`).join("")}
+</select>
+</div>
+<div class="flex items-center justify-between gap-1 pt-1 border-t border-[#f0eae0]">
+<span class="text-[10px] font-extrabold text-[#8c580c]">Qty: r.count×₹{activeProd.price} = ₹${r.count * activeProd.price}</span>
+<div class="flex items-center gap-1 shrink-0">
+<button type="button" onclick="cart[activeProd.id]=(cart[{activeProd.id}]||0)+${r.count};updateAllUI()" class="px-2.5 py-0.5 rounded-full bg-[#14532d] hover:bg-[#0f3d21] text-white font-extrabold text-[10px] cursor-pointer">+ Add</button>
+${r.isManual ? `<button type="button" onclick="removeManualFamilyItem('${r.slotKey}')" class="text-rose-600 font-extrabold px-1 cursor-pointer">×</button>` : ""}
+</div>
+</div>
+</div>
+`;
+}).join("");
+}
+
+
+function applyFamilyEssentialsToCart() {
+latestFamilySuggestions.forEach(r => {
+cart[r.productId] = (cart[r.productId] || 0) + r.count;
+});
+updateAllUI();
+}
+
+
+// ==================== NITYAVASARALU CALCULATOR ====================
+const nityaMasterCategories = [
+{ id: "desi_ghee", cat: "OILS", te: "దేశీ ఆవు నెయ్యి & పంచగవ్య ఘృతం", match: ["ghee", "ghrit"] },
+{ id: "safflower_oil", cat: "OILS", te: "కుసుమ నూనె (Safflower Oil)", match: ["safflower oil"] },
+{ id: "groundnut_oil", cat: "OILS", te: "పల్లీ నూనె (Groundnut Oil)", match: ["groundnut oil"] },
+{ id: "sesame_oil", cat: "OILS", te: "నువ్వుల నూనె (Sesame Oil)", match: ["sesame oil"] },
+{ id: "coconut_oil", cat: "OILS", te: "కొబ్బరి నూనె (Coconut Oil)", match: ["coconut oil"] },
+{ id: "mustard_deepam_oil", cat: "OILS", te: "ఆవాల, ఆముదం & దీపం నూనెలు", match: ["mustard oil", "castor oil", "deepam oil"] },
+{ id: "brown_rice", cat: "RICE_MILLETS", te: "బియ్యం (ముడి, పాత & బాస్మతి)", match: ["rice", "basmati", "basmathi"] },
+{ id: "biyyam_ravva", cat: "RICE_MILLETS", te: "బియ్యం & ఇడ్లీ రవ్వ (Idli Rawa)", match: ["idly rawa", "idli rawa"] },
+{ id: "millets_all", cat: "RICE_MILLETS", te: "సిరిధాన్యాలు (All Millets)", match: ["foxtail", "kodo", "little millet", "barnyard", "browntop", "finger millet", "jowar millet", "pearl millet", "proso millet"] },
+{ id: "millets_ravva", cat: "RICE_MILLETS", te: "మిల్లెట్స్ & గోధుమ రవ్వ (Upma Rawa)", match: ["upma rawa", "upma rava", "upma rama", "bajra rawa", "jowar rawa", "makkai rawa", "wheat rawa", "daliya"] },
+{ id: "flours_poha", cat: "RICE_MILLETS", te: "పిండి, అటుకులు & ఫ్లేక్స్", match: ["flour", "poha", "beaten rice", "flakes"] },
+{ id: "tur_dal", cat: "PULSES", te: "కందిపప్పు (Tur / Toor Dal)", match: ["tur dal", "toor dal"] },
+{ id: "moong_dal", cat: "PULSES", te: "పెసరపప్పు & పెసలు (Moong Dal)", match: ["moong", "mung"] },
+{ id: "urad_dal", cat: "PULSES", te: "మినప్పప్పు & మినుములు (Urad Dal)", match: ["urad"] },
+{ id: "chana_groundnut", cat: "PULSES", te: "శనగపప్పు, శనగలు, పల్లీలు & రాజ్మా", match: ["chana", "channa", "groundnut", "peanuts", "rajma", "kidney beans", "bengal gram"] },
+{ id: "turmeric_chilli", cat: "SPICES_SWEET", te: "పసుపు & మిరప పొడి", match: ["turmeric", "chilly", "chilli", "chili"] },
+{ id: "jeera_mustard", cat: "SPICES_SWEET", te: "జీలకర్ర, ఆవాలు, మెంతులు & ధనియాలు", match: ["jeera", "cumin", "mustard", "fenugreek", "coriander"] },
+{ id: "garam_masala_podis", cat: "SPICES_SWEET", te: "మిరియాలు, గరం మసాలా & పొడులు", match: ["pepper", "cardamom", "clove", "cinnamon", "garam", "spice powder"] },
+{ id: "salt_jaggery_honey", cat: "SPICES_SWEET", te: "సైంధవ లవణం, బెల్లం & తేనె", match: ["rock salt", "jaggery", "brown sugar", "khandsari", "pur honey", "forest honey", "safe wild forest honey"] },
+{ id: "agarbatti_dhoop", cat: "HOME_POOJA", te: "అగరబత్తీలు, ధూప్ కోన్స్ & కర్పూరం", match: ["agarbathi", "agarbatti", "batti", "dhoop", "sambrani", "camphor", "wicks"] },
+{ id: "handwash_soaps", cat: "HOME_POOJA", te: "హ్యాండ్ వాష్, సబ్బులు & క్లీనర్లు", match: ["hand wash", "liquid soap", "soap", "floor cleaner", "dish wash", "dishwash", "toilet cleaner"] }
+];
+
+
+const nityaCalcItems = nityaMasterCategories.map(c => {
+const vars = products.filter(p => matchesSarukuRule(p.name, c.match.join("|"), c.id));
+return { ...c, variants: vars, selectedVariantId: vars[0]?.id };
+}).filter(i => i.variants.length > 0);
+
+
+let activeNityaCategory = "ALL";
+function setNityaCalcCategory(cat) {
+activeNityaCategory = cat;
+document.querySelectorAll(".nitya-tab").forEach(b => {
+b.className = b.dataset.cat === cat ? "nitya-tab px-3 py-1 rounded-full text-xs font-extrabold bg-[#e5a93c] text-[#14532d] shrink-0" : "nitya-tab px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-emerald-100 shrink-0";
+});
+renderNityaCalculator();
+}
+
+
+function changeNityaVariant(itemId, newVarId) {
+const item = nityaCalcItems.find(x => x.id === itemId);
+if (item) { item.selectedVariantId = Number(newVarId); renderNityaCalculator(); }
+}
+
+
+function renderNityaCalculator() {
+const rows = activeNityaCategory === "ALL" ? nityaCalcItems : nityaCalcItems.filter(i => i.cat === activeNityaCategory);
+document.getElementById("nitya-calc-list").innerHTML = rows.map(r => {
+const v = r.variants.find(x => x.id === r.selectedVariantId) || r.variants[0], q = cart[v.id] || 0;
+return `
+<div class="bg-white rounded-2xl p-2.5 flex items-center justify-between gap-2 text-xs border border-emerald-200/60 shadow-2xs">
+<div class="min-w-0 flex-1 space-y-1">
+<div class="flex items-center justify-between gap-1">
+<span class="font-extrabold text-[#14532d] truncate">${r.te}</span>
+<span class="text-[10px] font-extrabold px-1.5 py-0.2 rounded bg-amber-100 text-[#8c580c] shrink-0">${r.variants.length} రకాలు</span>
+</div>
+<select onchange="changeNityaVariant('${r.id}', this.value)"
+class="w-full text-[11px] font-bold bg-[#f7f3eb] border border-[#cbbba0] rounded-lg px-2 py-1 text-[#163020] cursor-pointer focus:outline-none focus:border-[#14532d]">
+${r.variants.map(vr => `<option value="${vr.id}" vr.id===v.id?'selected':''>{vr.name} (vr.brand)[{vr.qty}] — ₹${vr.price}</option>`).join("")}
+</select>
+</div>
+<div class="flex items-center gap-1 shrink-0 pl-1">
+<button type="button" onclick="updateQty(${v.id},-1)" class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 font-extrabold cursor-pointer">-</button>
+<input type="number" min="0" value="q"onchange="setExactQty({v.id},this.value)" class="qty-input w-8 text-center font-extrabold border border-[#cbbba0] rounded-lg py-1">
+<button type="button" onclick="updateQty(${v.id},1)" class="w-7 h-7 rounded-full bg-[#14532d] hover:bg-[#0f3d21] text-white font-extrabold cursor-pointer">+</button>
+</div>
+</div>
+`;
+}).join("");
+}
+
+
+let cart = {};
+function onSearchInput() {
+currentPage = 1;
+filterProducts();
+}
+
+
+function resetAllFilters() {
+selectedSarukuMatch = "";
+selectedSarukuluId = "ALL";
+selectedBrand = "ALL";
+currentPage = 1;
+document.getElementById("selected-saruku-label").innerText = "అన్ని విభాగాలు";
+document.getElementById("search").value = "";
+if (document.getElementById("mobile-search")) document.getElementById("mobile-search").value = "";
+renderNityavasaraluPills();
+renderSarukuluControls();
+renderBrandControls();
+filterProducts();
+}
+
+
+function goToPage(page) {
+currentPage = page;
+filterProducts();
+document.getElementById("product-section").scrollIntoView({ behavior: "smooth" });
+}
+
+
+function renderProducts(list) {
+const totalItems = list.length;
+const totalPages = Math.max(1, Math.ceil(totalItems / ITEMS_PER_PAGE));
+if (currentPage > totalPages) currentPage = totalPages;
+
+
+const startIdx = (currentPage - 1) * ITEMS_PER_PAGE;
+const pageItems = list.slice(startIdx, startIdx + ITEMS_PER_PAGE);
+
+
+document.getElementById("product-count").innerText = `(${totalItems} individual items)`;
+document.getElementById("showing-range-text").innerText = totalItems === 0
+? "No matching products found."
+: `Showing startIdx+1–{Math.min(startIdx + ITEMS_PER_PAGE, totalItems)} of ${totalItems} individual items`;
+
+
+document.getElementById("product-grid").innerHTML = pageItems.map(p => {
+const q = cart[p.id] || 0;
+return `
+<div class="woo-card rounded-2xl p-3 flex flex-col justify-between relative">
+<div>
+<div class="flex items-center justify-between gap-1 mb-1.5">
+<span class="px-1.5 py-0.5 rounded bg-[#f7f3eb] border border-[#e2d9c8] text-[#14532d] text-[9px] font-extrabold">SKU #${p.id}</span>
+<span class="px-2 py-0.5 rounded-full bg-[#14532d] text-white text-[9px] font-extrabold">100% Organic</span>
+</div>
+<div class="flex items-center justify-between gap-1">
+<span class="text-[10px] font-extrabold uppercase text-[#c88622] truncate">${p.brand}</span>
+<span class="text-[10px] font-extrabold text-[#14532d] bg-[#fef3c7] px-2 py-0.5 rounded-md border border-[#fde68a] shrink-0">${p.qty}</span>
+</div>
+<h3 class="font-extrabold text-[#163020] text-xs sm:text-sm leading-snug line-clamp-2 mt-1">${p.name}</h3>
+<p class="text-[11px] font-bold text-[#2e7d32] truncate mt-0.5">${p.teluguName}</p>
+</div>
+
+
+<div class="flex items-center justify-between gap-1 mt-3 pt-2 border-t border-[#f0eae0]">
+<div>
+<span class="text-[9px] block text-slate-400 font-bold leading-none">MRP (${p.qty})</span>
+<span class="text-sm sm:text-base font-extrabold text-[#163020]">₹${p.price}</span>
+</div>
+${q === 0 ? `
+<button type="button" onclick="addToCart(${p.id})" class="px-3 py-1 rounded-full border-2 border-[#14532d] text-[#14532d] hover:bg-[#14532d] hover:text-white text-[11px] font-extrabold transition cursor-pointer">+ ADD</button>
+` : `
+<div class="inline-flex items-center bg-[#14532d] text-white rounded-full overflow-hidden">
+<button type="button" onclick="updateQty(${p.id},-1)" class="px-2 py-0.5 font-bold text-xs cursor-pointer">-</button>
+<input type="number" value="q"onchange="setExactQty({p.id},this.value)" class="qty-input w-7 text-center text-xs font-extrabold bg-[#0f3d21]">
+<button type="button" onclick="updateQty(${p.id},1)" class="px-2 py-0.5 font-bold text-xs cursor-pointer">+</button>
+</div>
+`}
+</div>
+</div>
+`;
+}).join("");
+
+
+const pagEl = document.getElementById("pagination-controls");
+if (totalPages <= 1) {
+pagEl.innerHTML = `<span class="text-xs font-bold text-slate-600">Displaying all ${totalItems} individual items in this view</span>`;
+} else {
+let btns = "";
+for (let p = 1; p <= totalPages; p++) {
+btns += `<button type="button" onclick="goToPage(${p})" class="w-8 h-8 rounded-full text-xs font-extrabold transition cursor-pointer p===currentPage?'bg-[#14532d]text-white':'bg-[#f7f3eb]text-[#14532d]hover:bg-amber-100'">{p}</button>`;
+}
+pagEl.innerHTML = `
+<span class="text-xs font-bold text-slate-600">Page ${currentPage} of ${totalPages}</span>
+<div class="flex flex-wrap items-center gap-1.5">
+<button type="button" currentPage===1?'disabled':''onclick="goToPage({currentPage - 1})" class="px-3 py-1 rounded-full bg-[#f7f3eb] text-[#14532d] text-xs font-extrabold disabled:opacity-40 cursor-pointer">← Prev</button>
+${btns}
+<button type="button" currentPage===totalPages?'disabled':''onclick="goToPage({currentPage + 1})" class="px-3 py-1 rounded-full bg-[#14532d] text-white text-xs font-extrabold disabled:opacity-40 cursor-pointer">Next →</button>
+</div>
+`;
+}
+}
+
+
+function filterProducts() {
+const q = document.getElementById("search").value.toLowerCase().trim();
+const sortMode = document.getElementById("sort-select") ? document.getElementById("sort-select").value : "AZ";
+const isDefaultState = !q && (selectedSarukuluId === "ALL" || selectedSarukuluId === "N_ALL") && selectedBrand === "ALL";
+document.getElementById("clear-search-btn").classList.toggle("hidden", isDefaultState);
+
+
+let filtered = products.filter(p =>
+(selectedBrand === "ALL" || p.brand === selectedBrand) &&
+matchesSarukuRule(p.name, selectedSarukuMatch, selectedSarukuluId) &&
+(!q || p.name.toLowerCase().includes(q) || p.teluguName.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q) || p.qty.toLowerCase().includes(q))
+);
+
+
+if (sortMode === "AZ") filtered.sort((a, b) => a.name.localeCompare(b.name) || a.price - b.price);
+else if (sortMode === "ZA") filtered.sort((a, b) => b.name.localeCompare(a.name) || a.price - b.price);
+else if (sortMode === "PRICE_LOW") filtered.sort((a, b) => a.price - b.price);
+else if (sortMode === "PRICE_HIGH") filtered.sort((a, b) => b.price - a.price);
+else if (sortMode === "SKU") filtered.sort((a, b) => a.id - b.id);
+
+
+renderProducts(filtered);
+}
+
+
+function addToCart(id) { cart[id] = (cart[id] || 0) + 1; updateAllUI(); }
+function updateQty(id, d) { if (!cart[id]) return; cart[id] += d; if (cart[id] <= 0) delete cart[id]; updateAllUI(); }
+function setExactQty(id, v) { const n = parseInt(v, 10); if (isNaN(n) || n <= 0) delete cart[id]; else cart[id] = Math.min(n, 999); updateAllUI(); }
+function getDiscountPercentage(a) { return a > 10000 ? 10 : a > 9000 ? 8 : a > 8000 ? 6.5 : a > 7000 ? 5 : a > 6000 ? 3.5 : a > 5000 ? 2 : 0; }
+
+
+function updateAllUI() {
+filterProducts();
+renderNityaCalculator();
+let sub = 0, items = 0, wt = 0;
+const ids = Object.keys(cart);
+document.getElementById("cart-items").innerHTML = ids.length ? ids.map(id => {
+const p = products.find(x => x.id == id), q = cart[id], tot = p.price * q;
+sub += tot; items += q; wt += p.unitWeightKg * q;
+return `
+<div class="flex items-center justify-between gap-2 bg-white p-2.5 rounded-2xl border border-[#e2d9c8] text-xs">
+<div class="min-w-0 flex-1">
+<div class="font-extrabold text-[#163020] truncate">${p.name}</div>
+<div class="text-[10px] text-slate-500">${p.brand} • p.qty•₹{p.price}</div>
+</div>
+<div class="flex items-center gap-1 shrink-0">
+<button type="button" onclick="updateQty(${id},-1)" class="w-6 h-6 rounded-full bg-slate-100 font-bold cursor-pointer">-</button>
+<input type="number" value="q"onchange="setExactQty({id},this.value)" class="qty-input w-7 text-center font-extrabold text-xs">
+<button type="button" onclick="updateQty(${id},1)" class="w-6 h-6 rounded-full bg-slate-100 font-bold cursor-pointer">+</button>
+<span class="font-extrabold w-12 text-right">₹${tot}</span>
+</div>
+</div>
+`;
+}).join("") : `<p class="text-center text-slate-500 text-xs py-6">Your Basket is empty. ఉత్పత్తులను జోడించండి.</p>`;
+
+
+const totWt = items > 0 ? +(wt * 1.05).toFixed(2) : 0, km = parseFloat(document.getElementById("distance-km").value) || 0;
+const porter = calculateSyncedPorterDelivery(km, totWt), del = sub > 0 ? porter.charge : 0;
+const rate = getDiscountPercentage(sub), disc = (sub * rate) / 100, fin = (sub - disc) + del;
+
+
+document.getElementById("header-cart-count").innerText = items;
+document.getElementById("drawer-basket-count").innerText = items;
+document.getElementById("sync-weight-badge").innerText = `${totWt} kg`;
+document.getElementById("nitya-selected-count").innerText = items;
+document.getElementById("nitya-total-weight").innerText = `${totWt} kg`;
+document.getElementById("nitya-subtotal").innerText = sub.toFixed(0);
+document.getElementById("porter-vehicle-status").innerHTML = `<span>porter.vehicleName</span><span>Base₹{porter.baseFare} + ₹${porter.perKmRate}/km</span>`;
+document.getElementById("subtotal").innerText = sub.toFixed(2);
+document.getElementById("discount-percent").innerText = rate;
+document.getElementById("discount-amount").innerText = disc.toFixed(2);
+document.getElementById("delivery-charge").innerText = del.toFixed(2);
+document.getElementById("final-total").innerText = fin.toFixed(2);
+
+
+document.getElementById("active-slab-badge").innerText = `Active Discount: ${rate}%`;
+document.getElementById("discount-progress-bar").style.width = `${Math.min((sub / 10001) * 100, 100)}%`;
+const savedPill = document.getElementById("discount-saved-pill");
+if (disc > 0) {
+savedPill.classList.remove("hidden");
+savedPill.innerText = `Saved ₹${disc.toFixed(0)}`;
+} else {
+savedPill.classList.add("hidden");
+}
+
+
+const nextSlab = sub <= 5000 ? { target: 5001, pct: "2%" } : sub <= 6000 ? { target: 6001, pct: "3.5%" } : sub <= 7000 ? { target: 7001, pct: "5%" } : sub <= 8000 ? { target: 8001, pct: "6.5%" } : sub <= 9000 ? { target: 9001, pct: "8%" } : sub <= 10000 ? { target: 10001, pct: "10%" } : null;
+document.getElementById("discount-banner-text").innerHTML = nextSlab
+? `<i class="fa-solid fa-percent text-[#c88622] mr-1"></i>మరో <strong>₹(nextSlab.target-sub).toFixed(0)</strong>సరుకులుజోడిస్తే<strong>{nextSlab.pct}</strong> స్లాబ్ డిస్కౌంట్ పొందవచ్చు!`
+: `<i class="fa-solid fa-circle-check text-emerald-700 mr-1"></i>అభినందనలు! మీ ఆర్డర్‌పై గరిష్టంగా <strong>10% స్లాబ్ డిస్కౌంట్</strong> వర్తించింది!`;
+}
+
+
+function clearFieldError(id) { document.getElementById(id).classList.remove("border-rose-500"); }
+function showFieldError(id, msg) { document.getElementById(id).classList.add("border-rose-500"); alert(msg); }
+
+
+function sendAdminWhatsAppMessage() {
+const ids = Object.keys(cart);
+if (!ids.length) return alert("దయచేసి ముందుగా Basket లో సరుకులను జోడించండి.");
+const name = document.getElementById("cust-name").value.trim(), phone = document.getElementById("cust-phone").value.trim(), addr = document.getElementById("cust-address").value.trim();
+if (!name) return showFieldError("cust-name", "దయచేసి మీ పేరు నమోదు చేయండి!");
+if (phone.length !== 10) return showFieldError("cust-phone", "దయచేసి 10 అంకెల ఫోన్ నంబర్ నమోదు చేయండి!");
+if (deliveryMode !== "KMR_PICKUP" && !addr) return showFieldError("cust-address", "దయచేసి పూర్తి చిరునామా నమోదు చేయండి!");
+
+
+const lines = [
+`*VAAAV NATURALS - STORE ORDER BILL*`,
+`Name: ${name}`, `Phone: ${phone}`, `Address: ${addr || "Kamareddy Shop Pickup"}`,
+`--------------------------------`,
+...ids.map((id, i) => { const p = products.find(x => x.id == id); return `${i+1}. p.name[{p.qty}] x cart[id]=Rs.{p.price * cart[id]}`; }),
+`--------------------------------`,
+`Subtotal: Rs.${document.getElementById("subtotal").innerText}`,
+`Slab Discount: - Rs.${document.getElementById("discount-amount").innerText}`,
+`Delivery: + Rs.${document.getElementById("delivery-charge").innerText}`,
+`*NET PAYABLE: Rs.${document.getElementById("final-total").innerText}*`,
+`--------------------------------`,
+`Pre-Paid Order • 6:00 PM Porter Dispatch`
+];
+window.open(`https://api.whatsapp.com/send?phone=918885445486&text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
+}
+
+
+renderNityavasaraluPills();
+renderSarukuluControls();
+renderBrandControls();
+populateManualFamilyDropdown();
+calculateFamilyEssentials();
+updateAllUI();
+</script>
+</body>
+</html>
+
+

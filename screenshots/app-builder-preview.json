@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "VAAAV Naturals — 100% Organic & Natural",
+      "hasCanvas": false,
+      "bodyTextLen": 4808,
+      "bodyTextHash": "4db360bfa73657e6252263d0cb43cda20fff54bf877d6229873ce97aef5c0bfc",
+      "bodyTextPrefix": "VN VAAAV NATURALS Offers Notice Cart 0 Home Monthly Planner నిత్",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "VAAAV Naturals — 100% Organic & Natural",
+      "hasCanvas": false,
+      "bodyTextLen": 5147,
+      "bodyTextHash": "e5c1204f52134252be190126f7b52f6bc93d747392610edb14476e984677221b",
+      "bodyTextPrefix": "VN VAAAV NATURALS Offers Cart 0 Home Monthly Planner నిత్యావసరాల",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}
